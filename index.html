@@ -1,30 +1,153 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wrenhold</title>
-<meta name="description" content="Wrenhold is a stylised sandbox online game. Closed 18+ Windows playtest, planned for 15 to 28 February 2027.">
-<link rel="stylesheet" href="/style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wrenhold: a sandbox world of trade, craft and guilds</title>
+<meta name="claude:search" content="Landing page for Wrenhold, an unreleased 3D online sandbox game in an anime-toon style. A dusk-lit fantasy scene with hills, a stone keep and drifting petals, a sign-up button for the February 2027 closed playtest, short feature cards and playtest steps. Placeholder art is labelled.">
+<meta name="description" content="Wrenhold is an online sandbox game about gathering, crafting, trading and building a guild in a shared world. Closed playtest, 15 to 28 February 2027.">
+<meta property="og:title" content="Wrenhold">
+<meta property="og:description" content="A sandbox world of trade, craft and guilds. Closed playtest, February 2027.">
+<style>
+:root{--ink:#1b1233;--gold:#ffd36e;--rose:#ff7a9c;--teal:#3ed6c2;--paper:#fff8ec;--night:#1b1233}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:18px/1.6 "Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--paper);background:var(--night)}
+a{color:inherit}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;gap:1.4rem;padding:.8rem 1.6rem;background:linear-gradient(#1b1233cc,#1b123300)}
+nav .logo{font-weight:900;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--gold);margin-right:auto;text-shadow:0 2px 0 #0004}
+nav a.l{text-decoration:none;font-size:.95rem;opacity:.9}
+nav a.l:hover{color:var(--gold)}
+.hero{position:relative;min-height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;
+ background:linear-gradient(180deg,#2a1b5e 0%,#7b3fa0 30%,#ff7a9c 62%,#ffc58a 82%,#ffe6b0 100%)}
+.sun{position:absolute;left:50%;top:44%;width:30vmin;height:30vmin;transform:translate(-50%,-50%);border-radius:50%;
+ background:radial-gradient(circle,#fffbe6 0 40%,#ffe08a 41% 70%,#ffd36e00 71%);box-shadow:0 0 12vmin 6vmin #ffd36e88;animation:glow 6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 16vmin 9vmin #ffd36eaa}}
+.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:58vh;display:block}
+.cloud{position:absolute;height:5vmin;border-radius:5vmin;background:#fff8;filter:blur(1px);animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:55%;height:180%;left:12%;top:-80%}
+.cloud::after{width:40%;height:140%;right:12%;top:-50%}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.petal{position:absolute;top:-5vh;width:12px;height:16px;border-radius:70% 0 70% 0;background:#ffd0e0;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(-30vw,110vh) rotate(720deg)}}
+.firefly{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff3b0;box-shadow:0 0 10px 4px #ffe08a;animation:blink 3s ease-in-out infinite}
+@keyframes blink{50%{opacity:.15;transform:translateY(-14px)}}
+.heroText{position:relative;z-index:2;padding:6rem 1.4rem 30vh;max-width:56rem}
+.badge{display:inline-block;padding:.35rem 1rem;border-radius:99px;background:#1b1233aa;border:2px solid var(--gold);color:var(--gold);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}
+h1{margin:.6rem 0 0;font-size:clamp(3.2rem,12vw,8rem);line-height:1;letter-spacing:.06em;text-transform:uppercase;color:#fff8ec;
+ -webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink),0 12px 30px #1b123388}
+.tag{font-size:clamp(1.1rem,2.6vw,1.6rem);margin:.8rem auto 1.8rem;max-width:36rem;text-shadow:0 2px 8px #1b1233;font-weight:700}
+.btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:.95rem 2rem;border-radius:99px;font-weight:900;text-decoration:none;font-size:1.1rem;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);transition:transform .12s}
+.btn:hover{transform:translateY(-3px)}
+.btn.main{background:var(--gold);color:var(--ink)}
+.btn.alt{background:#fff8ec;color:var(--ink)}
+.ph{position:absolute;right:1rem;bottom:.8rem;z-index:3;font-size:.78rem;background:#1b1233cc;padding:.3rem .7rem;border-radius:8px;color:#ffe9b8}
+section{padding:5rem 1.4rem}
+.wrap{max-width:62rem;margin:0 auto}
+h2{font-size:clamp(1.8rem,5vw,2.8rem);margin:0 0 .4rem;color:var(--gold);letter-spacing:.04em;text-transform:uppercase}
+.lead{max-width:40rem;opacity:.92}
+.about{background:linear-gradient(#ffe6b0 0,#fff0cf 0,#fff0cf 100%);color:var(--ink)}
+.about h2{color:#7b3fa0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:2.2rem}
+.card{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:1.4rem;box-shadow:0 7px 0 var(--ink);transition:transform .15s}
+.card:hover{transform:translateY(-6px) rotate(-.6deg)}
+.card .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:1.9rem;margin-bottom:.6rem;border:3px solid var(--ink)}
+.card:nth-child(1) .ic{background:#b8f0c8}.card:nth-child(2) .ic{background:#ffd0e0}.card:nth-child(3) .ic{background:#ffe08a}.card:nth-child(4) .ic{background:#c4d4ff}
+.card h3{margin:.1rem 0 .3rem;font-size:1.25rem}
+.card p{margin:0;font-size:.98rem}
+.play{background:linear-gradient(180deg,#2a1b5e,#1b1233)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;margin-top:2rem;counter-reset:s}
+.step{position:relative;padding:1.4rem 1.2rem 1.2rem;border-radius:18px;background:#ffffff12;border:2px solid #ffffff30}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-1.1rem;left:1rem;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--rose);color:var(--ink);font-weight:900;display:grid;place-items:center;border:3px solid var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:.7rem;margin:2rem 0}
+.fact{padding:.5rem 1rem;border-radius:99px;background:#3ed6c222;border:2px solid var(--teal);font-weight:700;font-size:.95rem}
+.note{margin-top:2.5rem;padding:1rem 1.2rem;border-left:5px solid var(--gold);background:#ffffff10;border-radius:0 12px 12px 0;font-size:.97rem}
+footer{padding:2.2rem 1.4rem;background:#0f0a20;text-align:center;font-size:.9rem;opacity:.95}
+footer a{margin:0 .7rem;color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
+@media (max-width:640px){nav a.l{display:none}.heroText{padding-top:5rem}}
+</style>
 </head>
 <body>
-<header><a class="brand" href="/">Wrenhold</a><nav><a href="/privacy/">Privacy</a><a href="/consent/">Playtest consent</a></nav></header>
-<main>
-<section class="hero">
-<h1>Wrenhold</h1>
-<p class="lead">A stylised sandbox online game: gather, craft, trade and build with other players in a shared world.</p>
-</section>
-<section>
-<h2>Closed playtest</h2>
-<p>A closed, invite-only playtest for Windows is planned for <strong>15 to 28 February 2027</strong>. Sign-ups close on 31 January, invites go out around 1 February, and downloads open around 10 February. These are target dates and may move. It is open to testers aged 18 and over. Wrenhold is unreleased and has no real-money features.</p>
-<p>Before joining, please read the <a href="/privacy/">privacy notice</a> and the <a href="/consent/">playtest consent form</a>.</p>
-</section>
-<section>
-<h2>About the art</h2>
-<p>Some art in the current build is AI-generated placeholder art. It will be replaced before release.</p>
+<nav>
+ <a class="logo" href="#top">Wrenhold</a>
+ <a class="l" href="#about">The world</a>
+ <a class="l" href="#playtest">Playtest</a>
+ <a class="l" href="/privacy/">Privacy</a>
+</nav>
+
+<header class="hero" id="top">
+ <div class="sun"></div>
+ <div class="cloud" style="top:16%;width:18vmin;animation-duration:90s"></div>
+ <div class="cloud" style="top:28%;width:12vmin;animation-duration:70s;animation-delay:-30s"></div>
+ <div class="cloud" style="top:10%;width:14vmin;animation-duration:110s;animation-delay:-60s"></div>
+ <span class="petal" style="left:90%;animation-duration:11s"></span><span class="petal" style="left:75%;animation-duration:14s;animation-delay:-4s"></span>
+ <span class="petal" style="left:60%;animation-duration:12s;animation-delay:-8s"></span><span class="petal" style="left:98%;animation-duration:16s;animation-delay:-2s"></span>
+ <span class="petal" style="left:45%;animation-duration:13s;animation-delay:-6s"></span><span class="petal" style="left:30%;animation-duration:15s;animation-delay:-10s"></span>
+ <svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path d="M0 230 L120 120 L230 210 L360 90 L500 220 L620 140 L760 230 L900 110 L1040 215 L1200 130 L1200 420 L0 420Z" fill="#8c4fa8" opacity=".75"/>
+  <path d="M0 270 Q150 190 300 260 T600 250 T900 255 T1200 240 L1200 420 L0 420Z" fill="#5a3a8c"/>
+  <g transform="translate(800 120)">
+   <rect x="0" y="60" width="140" height="150" fill="#3a2670" stroke="#1b1233" stroke-width="5"/>
+   <rect x="-18" y="30" width="44" height="180" fill="#4b3290" stroke="#1b1233" stroke-width="5"/>
+   <rect x="114" y="10" width="48" height="200" fill="#4b3290" stroke="#1b1233" stroke-width="5"/>
+   <path d="M-26 30 L4 -22 L34 30Z" fill="#ff7a9c" stroke="#1b1233" stroke-width="5" stroke-linejoin="round"/>
+   <path d="M106 10 L138 -50 L170 10Z" fill="#ff7a9c" stroke="#1b1233" stroke-width="5" stroke-linejoin="round"/>
+   <path d="M50 210 V150 a20 20 0 0 1 40 0 V210Z" fill="#ffd36e" stroke="#1b1233" stroke-width="5"/>
+   <rect x="2" y="90" width="14" height="22" rx="7" fill="#ffd36e"/><rect x="132" y="60" width="14" height="22" rx="7" fill="#ffd36e"/>
+  </g>
+  <path d="M0 320 Q200 250 420 310 T820 300 T1200 290 L1200 420 L0 420Z" fill="#3a2670"/>
+  <g fill="#1b1233"><path d="M120 330 l22 -70 22 70z"/><path d="M160 335 l18 -56 18 56z"/><path d="M1040 320 l24 -80 24 80z"/><path d="M1090 330 l18 -58 18 58z"/><path d="M330 340 l16 -50 16 50z"/></g>
+  <path d="M0 370 Q300 330 600 365 T1200 350 L1200 420 L0 420Z" fill="#1b1233"/>
+ </svg>
+ <span class="firefly" style="left:14%;bottom:20%"></span><span class="firefly" style="left:32%;bottom:12%;animation-delay:-1s"></span>
+ <span class="firefly" style="left:58%;bottom:16%;animation-delay:-2s"></span><span class="firefly" style="left:84%;bottom:11%;animation-delay:-1.5s"></span>
+ <div class="heroText">
+  <span class="badge">Closed playtest · 15 to 28 February 2027</span>
+  <h1>Wrenhold</h1>
+  <p class="tag">Gather, craft and trade. Take on contracts. Build a name in a world shared with other players.</p>
+  <div class="btns">
+   <a class="btn main" href="https://tally.so/r/PR60ad?source=website">Join the playtest</a>
+   <a class="btn alt" href="#about">See the world</a>
+  </div>
+ </div>
+ <span class="ph">Placeholder art. Final art is still to come.</span>
+</header>
+
+<section class="about" id="about">
+ <div class="wrap">
+  <h2>A world that runs on its people</h2>
+  <p class="lead">Wrenhold is an online sandbox. What exists in the world is made, moved and sold by players. Start in a safe village, learn a trade, then head out where it gets risky.</p>
+  <div class="cards">
+   <div class="card"><div class="ic">⛏️</div><h3>Gather</h3><p>Mine ore, cut timber and pick herbs. Tools wear down, so every trip counts.</p></div>
+   <div class="card"><div class="ic">🔨</div><h3>Craft</h3><p>Turn raw goods into tools, gear and supplies. Skills grow the more you use them.</p></div>
+   <div class="card"><div class="ic">⚖️</div><h3>Trade</h3><p>Sell on a player market and hand in contracts for coin. Prices are set by players, not the game.</p></div>
+   <div class="card"><div class="ic">🏰</div><h3>Join a guild</h3><p>Team up on guild contracts and share the work and the reward.</p></div>
+  </div>
+ </div>
 </section>
 
-</main>
-<footer>Wrenhold &middot; Contact: <a href="mailto:jeremy.wtoday@gmail.com">jeremy.wtoday@gmail.com</a></footer>
+<section class="play" id="playtest">
+ <div class="wrap">
+  <h2>Help us test the first slice</h2>
+  <p class="lead">We are opening a small, invite-only playtest. It is an early build, so expect bugs, wipes and rough edges. Your play will shape what comes next.</p>
+  <div class="facts"><span class="fact">18 and over</span><span class="fact">Windows PC</span><span class="fact">Free, no real money</span><span class="fact">15 to 28 February 2027</span><span class="fact">Sign-ups close 31 January</span></div>
+  <div class="steps">
+   <div class="step"><strong>Sign up</strong><br>Fill in the short form. It takes about two minutes.</div>
+   <div class="step"><strong>Get an invite</strong><br>We email invites around 1 February. Sign-up does not guarantee a place.</div>
+   <div class="step"><strong>Download</strong><br>Download links go out around 10 February.</div>
+   <div class="step"><strong>Play and tell us</strong><br>Play a first 15-minute path, then a short survey. Testers get a cosmetic founder badge.</div>
+  </div>
+  <p style="margin-top:2.4rem"><a class="btn main" href="https://tally.so/r/PR60ad?source=website">Sign up for the playtest</a></p>
+  <div class="note"><strong>Dates.</strong> These are our target dates and may move later if the build needs more time. We will tell everyone who signs up.<br><br><strong>About the art.</strong> Everything you see on this page is placeholder art and will be replaced. Please read the <a href="/privacy/">privacy notice</a> and <a href="/consent/">consent form</a> before you sign up. They are drafts, not yet reviewed by a lawyer.</div>
+ </div>
+</section>
+
+<footer>
+ Wrenhold is in early development. Follow along: <strong>@wrenholdgame</strong> on YouTube and X.<br>
+ <a href="/privacy/">Privacy notice</a><a href="/consent/">Consent form</a>
+</footer>
 </body>
 </html>
