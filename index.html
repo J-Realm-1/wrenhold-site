@@ -4,144 +4,559 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wrenhold: a sandbox world of trade, craft and guilds</title>
-<meta name="claude:search" content="Landing page for Wrenhold, an unreleased 3D online sandbox game in an anime-toon style. A dusk-lit fantasy scene with hills, a stone keep and drifting petals, a sign-up button for the February 2027 closed playtest, short feature cards and playtest steps. Placeholder art is labelled.">
 <meta name="description" content="Wrenhold is an online sandbox game about gathering, crafting, trading and building a guild in a shared world. Closed playtest, 15 to 28 February 2027.">
 <meta property="og:title" content="Wrenhold">
 <meta property="og:description" content="A sandbox world of trade, craft and guilds. Closed playtest, February 2027.">
+<meta name="theme-color" content="#24183f">
 <style>
-:root{--ink:#1b1233;--gold:#ffd36e;--rose:#ff7a9c;--teal:#3ed6c2;--paper:#fff8ec;--night:#1b1233}
+:root{--ink:#1d1430;--night:#1d1430;--deep:#2a1d4a;--gold:#ffcf66;--amber:#f5a742;--rose:#ff7f8e;--teal:#4fd1c0;--moss:#6fae5a;--paper:#fff7e8;--cream:#fdf0d6;--slate:#5b6f8c;--frost:#9fb6c2}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font:18px/1.6 "Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--paper);background:var(--night)}
+body{margin:0;font:17px/1.65 "Avenir Next","Segoe UI","Trebuchet MS",system-ui,sans-serif;color:var(--paper);background:var(--night);-webkit-font-smoothing:antialiased}
 a{color:inherit}
-nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;gap:1.4rem;padding:.8rem 1.6rem;background:linear-gradient(#1b1233cc,#1b123300)}
-nav .logo{font-weight:900;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--gold);margin-right:auto;text-shadow:0 2px 0 #0004}
-nav a.l{text-decoration:none;font-size:.95rem;opacity:.9}
-nav a.l:hover{color:var(--gold)}
-.hero{position:relative;min-height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;
- background:linear-gradient(180deg,#2a1b5e 0%,#7b3fa0 30%,#ff7a9c 62%,#ffc58a 82%,#ffe6b0 100%)}
-.sun{position:absolute;left:50%;top:44%;width:30vmin;height:30vmin;transform:translate(-50%,-50%);border-radius:50%;
- background:radial-gradient(circle,#fffbe6 0 40%,#ffe08a 41% 70%,#ffd36e00 71%);box-shadow:0 0 12vmin 6vmin #ffd36e88;animation:glow 6s ease-in-out infinite}
-@keyframes glow{50%{box-shadow:0 0 16vmin 9vmin #ffd36eaa}}
-.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:58vh;display:block}
-.cloud{position:absolute;height:5vmin;border-radius:5vmin;background:#fff8;filter:blur(1px);animation:drift linear infinite}
-.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
-.cloud::before{width:55%;height:180%;left:12%;top:-80%}
-.cloud::after{width:40%;height:140%;right:12%;top:-50%}
-@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
-.petal{position:absolute;top:-5vh;width:12px;height:16px;border-radius:70% 0 70% 0;background:#ffd0e0;opacity:.85;animation:fall linear infinite}
-@keyframes fall{to{transform:translate(-30vw,110vh) rotate(720deg)}}
-.firefly{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff3b0;box-shadow:0 0 10px 4px #ffe08a;animation:blink 3s ease-in-out infinite}
-@keyframes blink{50%{opacity:.15;transform:translateY(-14px)}}
-.heroText{position:relative;z-index:2;padding:6rem 1.4rem 30vh;max-width:56rem}
-.badge{display:inline-block;padding:.35rem 1rem;border-radius:99px;background:#1b1233aa;border:2px solid var(--gold);color:var(--gold);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}
-h1{margin:.6rem 0 0;font-size:clamp(3.2rem,12vw,8rem);line-height:1;letter-spacing:.06em;text-transform:uppercase;color:#fff8ec;
- -webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink),0 12px 30px #1b123388}
-.tag{font-size:clamp(1.1rem,2.6vw,1.6rem);margin:.8rem auto 1.8rem;max-width:36rem;text-shadow:0 2px 8px #1b1233;font-weight:700}
-.btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-block;padding:.95rem 2rem;border-radius:99px;font-weight:900;text-decoration:none;font-size:1.1rem;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);transition:transform .12s}
-.btn:hover{transform:translateY(-3px)}
+img,svg{display:block}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.4rem}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:.5rem}
+h2{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.1;margin:0 0 .8rem;letter-spacing:.01em}
+h3{margin:0 0 .35rem;font-size:1.2rem;line-height:1.25}
+p{margin:0 0 1rem}
+.lead{font-size:1.12rem;max-width:42rem;opacity:.92}
+section{padding:6rem 0;position:relative}
+
+/* nav */
+nav.top{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .3s,box-shadow .3s}
+nav.top .wrap{display:flex;align-items:center;gap:1.6rem;height:64px}
+nav.top.solid{background:#1d1430ee;backdrop-filter:blur(8px);box-shadow:0 1px 0 #ffffff14}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--gold);margin-right:auto}
+.logo svg{width:28px;height:28px}
+nav.top a.l{text-decoration:none;font-size:.93rem;font-weight:600;opacity:.88}
+nav.top a.l:hover{opacity:1;color:var(--gold)}
+.navcta{padding:.45rem 1.1rem;border-radius:99px;background:var(--gold);color:var(--ink)!important;opacity:1!important;font-weight:800!important}
+
+/* hero */
+.hero{position:relative;height:clamp(640px,100vh,900px);overflow:hidden;background:linear-gradient(180deg,#2c2257 0%,#5d3a86 26%,#c4648f 50%,#ff9d7e 66%,#ffd39a 80%,#ffe7b8 100%)}
+.hero .scene{position:absolute;inset:auto 0 0 0;width:100%;height:78%}
+.heroText{position:relative;z-index:3;text-align:center;padding:clamp(6rem,14vh,9rem) 1.4rem 0;max-width:52rem;margin:0 auto}
+.badge{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem 1rem;border-radius:99px;background:#1d1430b3;border:1.5px solid #ffcf6699;color:var(--gold);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.74rem}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 #4fd1c0;animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px #4fd1c000}100%{box-shadow:0 0 0 0 #4fd1c000}}
+h1{margin:.7rem 0 0;font-size:clamp(3.4rem,11vw,7.4rem);line-height:.95;letter-spacing:.07em;text-transform:uppercase;color:#fff8ec;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink),0 18px 40px #1d143099}
+.tag{font-size:clamp(1.08rem,2.3vw,1.42rem);margin:1rem auto 1.7rem;max-width:38rem;font-weight:700;text-shadow:0 2px 10px #1d1430cc}
+.btns{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.8rem;border-radius:99px;font-weight:900;text-decoration:none;font-size:1.05rem;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--ink)}
 .btn.main{background:var(--gold);color:var(--ink)}
-.btn.alt{background:#fff8ec;color:var(--ink)}
-.ph{position:absolute;right:1rem;bottom:.8rem;z-index:3;font-size:.78rem;background:#1b1233cc;padding:.3rem .7rem;border-radius:8px;color:#ffe9b8}
-section{padding:5rem 1.4rem}
-.wrap{max-width:62rem;margin:0 auto}
-h2{font-size:clamp(1.8rem,5vw,2.8rem);margin:0 0 .4rem;color:var(--gold);letter-spacing:.04em;text-transform:uppercase}
-.lead{max-width:40rem;opacity:.92}
-.about{background:linear-gradient(#ffe6b0 0,#fff0cf 0,#fff0cf 100%);color:var(--ink)}
-.about h2{color:#7b3fa0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:2.2rem}
-.card{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:1.4rem;box-shadow:0 7px 0 var(--ink);transition:transform .15s}
-.card:hover{transform:translateY(-6px) rotate(-.6deg)}
-.card .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:1.9rem;margin-bottom:.6rem;border:3px solid var(--ink)}
-.card:nth-child(1) .ic{background:#b8f0c8}.card:nth-child(2) .ic{background:#ffd0e0}.card:nth-child(3) .ic{background:#ffe08a}.card:nth-child(4) .ic{background:#c4d4ff}
-.card h3{margin:.1rem 0 .3rem;font-size:1.25rem}
-.card p{margin:0;font-size:.98rem}
-.play{background:linear-gradient(180deg,#2a1b5e,#1b1233)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;margin-top:2rem;counter-reset:s}
-.step{position:relative;padding:1.4rem 1.2rem 1.2rem;border-radius:18px;background:#ffffff12;border:2px solid #ffffff30}
+.btn.alt{background:var(--paper);color:var(--ink)}
+.ph{position:absolute;right:1rem;bottom:.8rem;z-index:4;font-size:.74rem;background:#1d1430cc;padding:.28rem .7rem;border-radius:8px;color:#ffe9b8}
+.smoke{animation:rise 7s ease-in infinite;opacity:0}
+@keyframes rise{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:.55}100%{transform:translate(-26px,-90px) scale(1.8);opacity:0}}
+.water{animation:shimmer 4s ease-in-out infinite}
+@keyframes shimmer{50%{opacity:.35}}
+.lantern{animation:flicker 2.6s ease-in-out infinite}
+@keyframes flicker{40%{opacity:.7}60%{opacity:1}80%{opacity:.85}}
+.cloud{animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-300px)}to{transform:translateX(1900px)}}
+.bird{animation:fly 26s linear infinite}
+@keyframes fly{from{transform:translate(-120px,0)}to{transform:translate(1750px,-60px)}}
+.petal{position:absolute;top:-4vh;width:11px;height:14px;border-radius:70% 0 70% 0;background:#ffd6e2;opacity:.85;z-index:2;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(-30vw,105vh) rotate(720deg)}}
+
+/* facts strip */
+.strip{background:#150e26;border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12}
+.strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0}
+.strip div.f{padding:1.3rem 1rem;text-align:center;border-right:1px solid #ffffff10}
+.strip div.f:last-child{border-right:0}
+.strip b{display:block;font-size:1.15rem;color:var(--gold)}
+.strip span{font-size:.85rem;opacity:.75}
+
+/* river section */
+.river{background:linear-gradient(180deg,#fdf0d6,#f7e3bd);color:var(--ink)}
+.river .eyebrow{color:#b5612a}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:2.4rem}
+.side{border-radius:22px;padding:1.8rem;border:3px solid var(--ink);box-shadow:0 8px 0 var(--ink);position:relative;overflow:hidden}
+.side.safe{background:linear-gradient(160deg,#fff9e8,#e6f3cf)}
+.side.risk{background:linear-gradient(160deg,#e9eef0,#c9d4d6)}
+.side .pill{display:inline-block;font-size:.72rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;padding:.25rem .7rem;border-radius:99px;border:2px solid var(--ink);margin-bottom:.8rem}
+.side.safe .pill{background:#b9e7a6}.side.risk .pill{background:#ffb4a8}
+.side ul{margin:.8rem 0 0;padding:0;list-style:none}
+.side li{padding:.45rem 0 .45rem 1.9rem;position:relative;border-top:1px dashed #1d143033;font-size:.98rem}
+.side li::before{content:"";position:absolute;left:.2rem;top:.85rem;width:.9rem;height:.9rem;border-radius:4px;border:2px solid var(--ink)}
+.side.safe li::before{background:var(--moss)}.side.risk li::before{background:var(--rose)}
+.mapcard{margin-top:2.4rem;background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:0 8px 0 var(--ink);padding:1.2rem;display:grid;grid-template-columns:1.5fr 1fr;gap:1.4rem;align-items:center}
+.mapcard svg{width:100%;height:auto;border-radius:14px}
+.mapcard dl{margin:0;font-size:.95rem}
+.mapcard dt{font-weight:800;margin-top:.7rem}
+.mapcard dd{margin:0;opacity:.8}
+.cap{font-size:.8rem;opacity:.65;margin-top:.6rem}
+
+/* loop */
+.loop{background:linear-gradient(180deg,#24183f,#1d1430)}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.6rem}
+.tl{background:#ffffff0c;border:1.5px solid #ffffff22;border-radius:20px;padding:1.5rem 1.4rem;position:relative;transition:transform .2s,background .2s}
+.tl:hover{transform:translateY(-4px);background:#ffffff14}
+.tl .n{font-size:.75rem;font-weight:900;letter-spacing:.15em;color:var(--amber)}
+.tl .ico{width:52px;height:52px;margin:.5rem 0 .8rem}
+.tl p{font-size:.96rem;opacity:.85;margin:0}
+
+/* craft */
+.craft{background:#150e26}
+.chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:.8rem;margin-top:2.4rem}
+.col{display:flex;flex-direction:column;gap:.8rem}
+.chip{display:flex;align-items:center;gap:.7rem;background:#ffffff0d;border:1.5px solid #ffffff26;border-radius:14px;padding:.65rem .9rem;font-size:.93rem}
+.chip svg{width:34px;height:34px;flex:none}
+.chip small{display:block;opacity:.6;font-size:.78rem}
+.chip.done{border-color:var(--gold);background:#ffcf6614;font-weight:700}
+.arrow{color:var(--amber);font-size:1.6rem;font-weight:900}
+.skills{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:2.2rem}
+.skills span{padding:.4rem .9rem;border-radius:99px;font-size:.88rem;font-weight:700;border:1.5px solid}
+.sk-g{border-color:#6fae5a;background:#6fae5a1f}.sk-c{border-color:#f5a742;background:#f5a7421f}.sk-f{border-color:#ff7f8e;background:#ff7f8e1f}
+
+/* pillars */
+.pillars{background:linear-gradient(180deg,#fdf0d6,#fbe7c4);color:var(--ink)}
+.pillars .eyebrow{color:#b5612a}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.3rem;margin-top:2.4rem}
+.card{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:1.5rem;box-shadow:0 7px 0 var(--ink);transition:transform .15s}
+.card:hover{transform:translateY(-5px) rotate(-.5deg)}
+.card .ic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;margin-bottom:.8rem;border:3px solid var(--ink)}
+.card .ic svg{width:34px;height:34px}
+.card p{margin:0;font-size:.96rem}
+
+/* look */
+.look{background:#1d1430}
+.look .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:2.4rem;align-items:center}
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;margin:1.4rem 0}
+.swatches i{aspect-ratio:1;border-radius:12px;border:2px solid #ffffff30}
+.vignette{border-radius:24px;overflow:hidden;border:3px solid #ffffff22;box-shadow:0 20px 60px #0007}
+
+/* playtest */
+.play{background:radial-gradient(1200px 500px at 50% 0,#4a2f7a,#1d1430 70%)}
+.count{display:flex;gap:.8rem;margin:1.8rem 0 .6rem;flex-wrap:wrap}
+.count div{min-width:5.4rem;padding:.8rem .6rem;text-align:center;border-radius:16px;background:#ffffff10;border:1.5px solid #ffffff26}
+.count b{display:block;font-size:2rem;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.count span{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.facts{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0 2.2rem}
+.fact{padding:.45rem 1rem;border-radius:99px;background:#4fd1c01c;border:1.5px solid var(--teal);font-weight:700;font-size:.92rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.3rem;margin-top:2rem;counter-reset:s}
+.step{position:relative;padding:1.6rem 1.2rem 1.2rem;border-radius:18px;background:#ffffff0e;border:1.5px solid #ffffff28}
 .step::before{counter-increment:s;content:counter(s);position:absolute;top:-1.1rem;left:1rem;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--rose);color:var(--ink);font-weight:900;display:grid;place-items:center;border:3px solid var(--ink)}
-.facts{display:flex;flex-wrap:wrap;gap:.7rem;margin:2rem 0}
-.fact{padding:.5rem 1rem;border-radius:99px;background:#3ed6c222;border:2px solid var(--teal);font-weight:700;font-size:.95rem}
-.note{margin-top:2.5rem;padding:1rem 1.2rem;border-left:5px solid var(--gold);background:#ffffff10;border-radius:0 12px 12px 0;font-size:.97rem}
-footer{padding:2.2rem 1.4rem;background:#0f0a20;text-align:center;font-size:.9rem;opacity:.95}
+.step small{display:block;color:var(--amber);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem;margin-bottom:.2rem}
+.note{margin-top:2.6rem;padding:1.1rem 1.3rem;border-left:5px solid var(--gold);background:#ffffff0d;border-radius:0 14px 14px 0;font-size:.95rem}
+
+/* later + faq */
+.later{background:#150e26}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2rem}
+.idea{padding:1.2rem;border-radius:16px;border:1.5px dashed #ffffff33;background:#ffffff06}
+.idea p{font-size:.92rem;opacity:.78;margin:0}
+.faq{background:linear-gradient(180deg,#fdf0d6,#f7e3bd);color:var(--ink)}
+.faq .eyebrow{color:#b5612a}
+details{background:#fff;border:3px solid var(--ink);border-radius:16px;margin-top:.9rem;box-shadow:0 5px 0 var(--ink)}
+summary{cursor:pointer;padding:1rem 1.2rem;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:#b5612a}
+details[open] summary::after{content:"–"}
+details p{padding:0 1.2rem 1.1rem;margin:0}
+.final{background:linear-gradient(180deg,#ffb38a,#ff8e8e 40%,#7b4597);text-align:center;padding:5.5rem 0}
+.final h2{color:#fff8ec;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--ink)}
+footer{padding:2.4rem 1.4rem;background:#0f0a1c;text-align:center;font-size:.9rem;opacity:.95}
 footer a{margin:0 .7rem;color:var(--gold)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
-@media (max-width:640px){nav a.l{display:none}.heroText{padding-top:5rem}}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+@media (max-width:860px){.split,.mapcard,.look .grid{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}.chain{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}}
+@media (max-width:640px){nav.top a.l:not(.navcta){display:none}.strip .wrap{grid-template-columns:1fr 1fr}.strip div.f{padding:.9rem .5rem}.strip div.f:last-child{grid-column:1/-1}.timeline{grid-template-columns:1fr}section{padding:4.2rem 0}.hero{height:clamp(600px,92vh,760px)}}
 </style>
 </head>
 <body>
-<nav>
- <a class="logo" href="#top">Wrenhold</a>
- <a class="l" href="#about">The world</a>
- <a class="l" href="#playtest">Playtest</a>
- <a class="l" href="/privacy/">Privacy</a>
+
+<!-- Shared drawing parts -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="house" viewBox="0 0 120 120">
+   <rect x="14" y="52" width="92" height="62" fill="#f6dca4" stroke="#1d1430" stroke-width="4"/>
+   <path d="M14 70h92M14 92h92M38 52v62M82 52v62M14 52l24 18M38 52l-24 18M106 52l-24 18M82 52l24 18" stroke="#6b4429" stroke-width="5" fill="none"/>
+   <path d="M4 56L60 10l56 46z" fill="#c8553d" stroke="#1d1430" stroke-width="4" stroke-linejoin="round"/>
+   <path d="M30 40h60" stroke="#a5402d" stroke-width="3"/>
+   <rect x="50" y="88" width="20" height="26" rx="9" fill="#6b4429" stroke="#1d1430" stroke-width="3"/>
+   <rect x="22" y="76" width="12" height="12" fill="#ffd36e" stroke="#1d1430" stroke-width="2"/>
+   <rect x="86" y="76" width="12" height="12" fill="#ffd36e" stroke="#1d1430" stroke-width="2"/>
+   <rect x="80" y="18" width="12" height="24" fill="#8b5a3c" stroke="#1d1430" stroke-width="3"/>
+  </symbol>
+  <symbol id="house2" viewBox="0 0 120 120">
+   <rect x="20" y="46" width="80" height="68" fill="#f2e3c2" stroke="#1d1430" stroke-width="4"/>
+   <path d="M20 66h80M20 90h80M46 46v68M74 46v68M46 66l28 24M74 66l-28 24" stroke="#5a3b26" stroke-width="5" fill="none"/>
+   <path d="M10 50L60 4l50 46z" fill="#4f6b8a" stroke="#1d1430" stroke-width="4" stroke-linejoin="round"/>
+   <rect x="52" y="22" width="16" height="16" rx="8" fill="#ffd36e" stroke="#1d1430" stroke-width="3"/>
+   <rect x="28" y="96" width="12" height="12" fill="#ffd36e" stroke="#1d1430" stroke-width="2"/>
+   <rect x="54" y="92" width="14" height="22" rx="6" fill="#5a3b26" stroke="#1d1430" stroke-width="3"/>
+  </symbol>
+  <symbol id="oak" viewBox="0 0 100 130">
+   <rect x="42" y="78" width="16" height="50" rx="5" fill="#6b4429" stroke="#1d1430" stroke-width="4"/>
+   <circle cx="50" cy="48" r="34" fill="#5f9e4c" stroke="#1d1430" stroke-width="4"/>
+   <circle cx="26" cy="66" r="20" fill="#5f9e4c" stroke="#1d1430" stroke-width="4"/>
+   <circle cx="74" cy="66" r="20" fill="#5f9e4c" stroke="#1d1430" stroke-width="4"/>
+   <circle cx="40" cy="36" r="12" fill="#86c46a"/><circle cx="66" cy="58" r="8" fill="#86c46a"/>
+  </symbol>
+  <symbol id="pine" viewBox="0 0 60 120">
+   <rect x="25" y="96" width="10" height="22" fill="#4a3a33" stroke="#1d1430" stroke-width="3"/>
+   <path d="M30 4L6 56h12L4 98h52L42 56h12z" fill="#4b6e66" stroke="#1d1430" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="dead" viewBox="0 0 80 120">
+   <path d="M40 118V60M40 78L18 50M40 66L62 36M18 50L10 34M18 50L28 30M62 36L72 24M62 36L54 18" stroke="#3b3346" stroke-width="7" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="boar" viewBox="0 0 90 56">
+   <path d="M10 34c0-16 14-26 36-26s32 8 36 18l6 4-4 8h-8l-2 14h-8l-2-10H34l-2 10h-8l-2-12c-8-1-12-3-12-6z" fill="#6a4a3a" stroke="#1d1430" stroke-width="4" stroke-linejoin="round"/>
+   <path d="M74 30l8-6" stroke="#fff3d6" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="22" r="2.5" fill="#1d1430"/>
+   <path d="M30 10l-4-8M40 8l0-8" stroke="#1d1430" stroke-width="3"/>
+  </symbol>
+ </defs>
+</svg>
+
+<nav class="top" id="nav">
+ <div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V14l6-4v-6h4v4l2-1.4L18 8V4h4v6l6 4v14H19v-6a3 3 0 0 0-6 0v6z" fill="#ffcf66" stroke="#1d1430" stroke-width="2" stroke-linejoin="round"/></svg>Wrenhold</a>
+  <a class="l" href="#world">The world</a>
+  <a class="l" href="#loop">How you play</a>
+  <a class="l" href="#playtest">Playtest</a>
+  <a class="l" href="#faq">FAQ</a>
+  <a class="l navcta" href="https://tally.so/r/PR60ad?source=website">Sign up</a>
+ </div>
 </nav>
 
 <header class="hero" id="top">
- <div class="sun"></div>
- <div class="cloud" style="top:16%;width:18vmin;animation-duration:90s"></div>
- <div class="cloud" style="top:28%;width:12vmin;animation-duration:70s;animation-delay:-30s"></div>
- <div class="cloud" style="top:10%;width:14vmin;animation-duration:110s;animation-delay:-60s"></div>
- <span class="petal" style="left:90%;animation-duration:11s"></span><span class="petal" style="left:75%;animation-duration:14s;animation-delay:-4s"></span>
- <span class="petal" style="left:60%;animation-duration:12s;animation-delay:-8s"></span><span class="petal" style="left:98%;animation-duration:16s;animation-delay:-2s"></span>
- <span class="petal" style="left:45%;animation-duration:13s;animation-delay:-6s"></span><span class="petal" style="left:30%;animation-duration:15s;animation-delay:-10s"></span>
- <svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <path d="M0 230 L120 120 L230 210 L360 90 L500 220 L620 140 L760 230 L900 110 L1040 215 L1200 130 L1200 420 L0 420Z" fill="#8c4fa8" opacity=".75"/>
-  <path d="M0 270 Q150 190 300 260 T600 250 T900 255 T1200 240 L1200 420 L0 420Z" fill="#5a3a8c"/>
-  <g transform="translate(800 120)">
-   <rect x="0" y="60" width="140" height="150" fill="#3a2670" stroke="#1b1233" stroke-width="5"/>
-   <rect x="-18" y="30" width="44" height="180" fill="#4b3290" stroke="#1b1233" stroke-width="5"/>
-   <rect x="114" y="10" width="48" height="200" fill="#4b3290" stroke="#1b1233" stroke-width="5"/>
-   <path d="M-26 30 L4 -22 L34 30Z" fill="#ff7a9c" stroke="#1b1233" stroke-width="5" stroke-linejoin="round"/>
-   <path d="M106 10 L138 -50 L170 10Z" fill="#ff7a9c" stroke="#1b1233" stroke-width="5" stroke-linejoin="round"/>
-   <path d="M50 210 V150 a20 20 0 0 1 40 0 V210Z" fill="#ffd36e" stroke="#1b1233" stroke-width="5"/>
-   <rect x="2" y="90" width="14" height="22" rx="7" fill="#ffd36e"/><rect x="132" y="60" width="14" height="22" rx="7" fill="#ffd36e"/>
+ <span class="petal" style="left:88%;animation-duration:12s"></span><span class="petal" style="left:72%;animation-duration:15s;animation-delay:-4s"></span>
+ <span class="petal" style="left:58%;animation-duration:13s;animation-delay:-8s"></span><span class="petal" style="left:97%;animation-duration:17s;animation-delay:-2s"></span>
+ <span class="petal" style="left:40%;animation-duration:14s;animation-delay:-6s"></span><span class="petal" style="left:22%;animation-duration:16s;animation-delay:-10s"></span>
+
+ <svg class="scene" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice" aria-label="Illustration: a timber-framed village at sunset on the left, a river and wooden bridge in the middle, and a colder frontier with a lantern-lit mine on the right">
+  <defs>
+   <linearGradient id="cold" x1="0" x2="1"><stop offset=".52" stop-color="#5b7f95" stop-opacity="0"/><stop offset="1" stop-color="#5b7f95" stop-opacity=".42"/></linearGradient>
+   <radialGradient id="sunG"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#ffe7a3"/><stop offset="1" stop-color="#ffcf66" stop-opacity="0"/></radialGradient>
+   <linearGradient id="riverG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a8"/><stop offset=".4" stop-color="#7fb8d4"/><stop offset="1" stop-color="#3f7aa6"/></linearGradient>
+   <linearGradient id="fadeV" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".66" stop-color="#fff"/></linearGradient>
+   <mask id="coldMask"><rect width="1600" height="700" fill="url(#fadeV)"/></mask>
+   <radialGradient id="glow"><stop offset="0" stop-color="#ffcf66" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf66" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- sun and clouds -->
+  <circle cx="560" cy="250" r="220" fill="url(#sunG)"/>
+  <circle cx="560" cy="250" r="62" fill="#fff6d8"/>
+  <g fill="#fff4e6" opacity=".75">
+   <g class="cloud" style="animation-duration:120s"><ellipse cx="0" cy="90" rx="90" ry="20"/><ellipse cx="30" cy="74" rx="46" ry="26"/></g>
+   <g class="cloud" style="animation-duration:160s;animation-delay:-70s"><ellipse cx="0" cy="150" rx="70" ry="16"/><ellipse cx="-20" cy="138" rx="34" ry="20"/></g>
+   <g class="cloud" style="animation-duration:140s;animation-delay:-110s"><ellipse cx="0" cy="60" rx="60" ry="14"/><ellipse cx="18" cy="50" rx="30" ry="16"/></g>
   </g>
-  <path d="M0 320 Q200 250 420 310 T820 300 T1200 290 L1200 420 L0 420Z" fill="#3a2670"/>
-  <g fill="#1b1233"><path d="M120 330 l22 -70 22 70z"/><path d="M160 335 l18 -56 18 56z"/><path d="M1040 320 l24 -80 24 80z"/><path d="M1090 330 l18 -58 18 58z"/><path d="M330 340 l16 -50 16 50z"/></g>
-  <path d="M0 370 Q300 330 600 365 T1200 350 L1200 420 L0 420Z" fill="#1b1233"/>
+  <g class="bird" fill="none" stroke="#3a2558" stroke-width="3" stroke-linecap="round"><path d="M0 200q8-8 16 0q8-8 16 0"/><path d="M40 216q6-6 12 0q6-6 12 0"/></g>
+  <!-- far mountains -->
+  <path d="M0 330L110 250 210 300 330 210 450 290 560 240 690 300 820 220 960 290 1080 200 1200 270 1320 190 1460 260 1600 210V700H0z" fill="#b06a9c" opacity=".55"/>
+  <path d="M0 370Q160 300 320 350T640 340T960 330T1280 320T1600 300V700H0z" fill="#8f5a96" opacity=".8"/>
+  <!-- mid hills -->
+  <path d="M0 420Q200 360 420 400T810 412V700H0z" fill="#6f9a5a"/>
+  <path d="M790 412Q1060 360 1260 390T1600 370V700H790z" fill="#7d8a72"/>
+  <!-- river -->
+  <path d="M786 408Q800 414 814 408L870 470Q860 560 920 700H640Q700 560 700 470Z" fill="url(#riverG)"/>
+  <g class="water" stroke="#e8f6ff" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M770 430h24M790 470h30M740 520h26M800 560h34M720 620h30M820 650h40"/></g>
+  <!-- village side -->
+  <path d="M0 470Q220 430 460 460T740 470L700 700H0z" fill="#7fb262"/>
+  <g>
+   <use href="#oak" x="40" y="360" width="90" height="118"/>
+   <use href="#oak" x="110" y="380" width="70" height="92"/>
+   <use href="#house2" x="170" y="352" width="110" height="110"/>
+   <use href="#house" x="270" y="330" width="130" height="130"/>
+   <!-- guild hall -->
+   <g transform="translate(400 300)">
+    <rect x="10" y="60" width="160" height="104" fill="#f6dca4" stroke="#1d1430" stroke-width="4"/>
+    <path d="M10 92h160M10 126h160M50 60v104M90 60v104M130 60v104" stroke="#6b4429" stroke-width="5"/>
+    <path d="M-2 64L90 6l92 58z" fill="#c8553d" stroke="#1d1430" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="72" y="118" width="36" height="46" rx="16" fill="#6b4429" stroke="#1d1430" stroke-width="3"/>
+    <path d="M90 6V-30" stroke="#1d1430" stroke-width="4"/><path d="M90 -30h34l-8 10 8 10H90z" fill="#ffcf66" stroke="#1d1430" stroke-width="3"/>
+    <rect x="22" y="100" width="18" height="18" fill="#ffd36e" stroke="#1d1430" stroke-width="2"/><rect x="140" y="100" width="18" height="18" fill="#ffd36e" stroke="#1d1430" stroke-width="2"/>
+    <rect x="60" y="68" width="60" height="18" rx="4" fill="#3a2a22" stroke="#1d1430" stroke-width="2"/><text x="90" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="#ffcf66" font-family="system-ui,sans-serif">GUILD</text>
+   </g>
+   <use href="#house" x="590" y="370" width="100" height="100"/>
+   <g fill="#e9e1d5"><circle class="smoke" cx="356" cy="350" r="9"/><circle class="smoke" cx="356" cy="350" r="9" style="animation-delay:-2.3s"/><circle class="smoke" cx="356" cy="350" r="9" style="animation-delay:-4.6s"/>
+   <circle class="smoke" cx="664" cy="384" r="7" style="animation-delay:-1s"/><circle class="smoke" cx="664" cy="384" r="7" style="animation-delay:-3.5s"/></g>
+   <!-- forge glow -->
+   <circle cx="600" cy="470" r="40" fill="url(#glow)" class="lantern"/>
+  </g>
+  <!-- farm plots -->
+  <g transform="translate(40 520) skewX(-18)">
+   <rect width="300" height="90" rx="8" fill="#a8743f" stroke="#1d1430" stroke-width="4"/>
+   <g stroke="#7d522b" stroke-width="5"><path d="M10 18h280M10 40h280M10 62h280"/></g>
+   <g fill="#e5c25a"><circle cx="40" cy="18" r="6"/><circle cx="80" cy="18" r="6"/><circle cx="120" cy="18" r="6"/><circle cx="160" cy="18" r="6"/><circle cx="50" cy="40" r="6"/><circle cx="90" cy="40" r="6"/><circle cx="130" cy="40" r="6"/><circle cx="210" cy="62" r="6"/><circle cx="250" cy="62" r="6"/></g>
+   <g fill="#8fcf6a"><circle cx="200" cy="18" r="5"/><circle cx="240" cy="18" r="5"/><circle cx="170" cy="40" r="5"/><circle cx="210" cy="40" r="5"/></g>
+  </g>
+  <!-- path to bridge -->
+  <path d="M460 700Q520 600 640 560T780 520" fill="none" stroke="#e8c98f" stroke-width="26" stroke-linecap="round"/>
+  <!-- frontier side -->
+  <path d="M860 480Q1060 440 1300 470T1600 450V700H900z" fill="#8c9277"/>
+  <path d="M1180 470L1260 360 1330 400 1400 330 1500 420 1560 470z" fill="#6d6f7a" stroke="#1d1430" stroke-width="4" stroke-linejoin="round"/>
+  <!-- mine entrance -->
+  <g transform="translate(1340 400)">
+   <path d="M0 70V30a30 30 0 0 1 60 0v40z" fill="#1d1430"/>
+   <path d="M-6 70V24h72v46" fill="none" stroke="#7a5236" stroke-width="9"/><path d="M-10 22h80" stroke="#7a5236" stroke-width="10"/>
+   <circle cx="78" cy="38" r="34" fill="url(#glow)" class="lantern"/><rect x="72" y="30" width="12" height="16" rx="3" fill="#ffcf66" stroke="#1d1430" stroke-width="2"/>
+   <g fill="#5d6b84" stroke="#1d1430" stroke-width="3"><path d="M-40 70l12-14 14 6 6 8z"/><path d="M80 70l10-12 16 4 4 8z"/></g>
+   <g fill="#c96b3a"><circle cx="-26" cy="64" r="3"/><circle cx="96" cy="64" r="3"/></g>
+  </g>
+  <use href="#dead" x="980" y="390" width="70" height="105"/>
+  <use href="#pine" x="1460" y="370" width="60" height="120"/>
+  <use href="#pine" x="1520" y="390" width="50" height="100"/>
+  <use href="#dead" x="1110" y="420" width="50" height="76"/>
+  <use href="#boar" x="1080" y="540" width="90" height="56"/>
+  <use href="#boar" x="1200" y="566" width="66" height="42"/>
+  <!-- campfire -->
+  <g transform="translate(1400 600)"><circle r="46" fill="url(#glow)" class="lantern"/><path d="M-14 6l28-8M-14-2l28 8" stroke="#6b4429" stroke-width="6" stroke-linecap="round"/><path d="M0-4c-10-8-4-18 0-24 4 8 12 12 0 24z" fill="#ff9a3c"/></g>
+  <!-- cold light over frontier -->
+  <rect width="1600" height="700" fill="url(#cold)" mask="url(#coldMask)"/>
+  <!-- bridge -->
+  <g transform="translate(680 470)">
+   <path d="M0 40Q120 -10 240 40" fill="none" stroke="#1d1430" stroke-width="14"/>
+   <path d="M0 40Q120 -10 240 40" fill="none" stroke="#a46b3e" stroke-width="8"/>
+   <path d="M0 54Q120 4 240 54" fill="none" stroke="#7a4b2b" stroke-width="10"/>
+   <g stroke="#7a4b2b" stroke-width="5"><path d="M30 30v20M70 16v22M120 10v20M170 16v22M210 30v20"/></g>
+   <path d="M118 8V-18" stroke="#1d1430" stroke-width="4"/><path d="M118-18h30v20h-30z" fill="#fff7e8" stroke="#1d1430" stroke-width="3"/><path d="M124-8h18" stroke="#c8553d" stroke-width="3"/>
+  </g>
+  <!-- foreground -->
+  <path d="M0 640Q300 600 640 650T1600 630V700H0z" fill="#3d2a5a"/>
+  <use href="#oak" x="-20" y="520" width="140" height="182"/>
+  <use href="#dead" x="1500" y="560" width="110" height="160"/>
  </svg>
- <span class="firefly" style="left:14%;bottom:20%"></span><span class="firefly" style="left:32%;bottom:12%;animation-delay:-1s"></span>
- <span class="firefly" style="left:58%;bottom:16%;animation-delay:-2s"></span><span class="firefly" style="left:84%;bottom:11%;animation-delay:-1.5s"></span>
+
  <div class="heroText">
-  <span class="badge">Closed playtest · 15 to 28 February 2027</span>
+  <span class="badge"><i></i>Closed playtest · 15 to 28 February 2027</span>
   <h1>Wrenhold</h1>
-  <p class="tag">Gather, craft and trade. Take on contracts. Build a name in a world shared with other players.</p>
+  <p class="tag">Take on guild contracts. Gather, craft and trade with other players. Then decide if the far side of the river is worth the risk.</p>
   <div class="btns">
    <a class="btn main" href="https://tally.so/r/PR60ad?source=website">Join the playtest</a>
-   <a class="btn alt" href="#about">See the world</a>
+   <a class="btn alt" href="#world">Explore the world ↓</a>
   </div>
  </div>
  <span class="ph">Placeholder art. Final art is still to come.</span>
 </header>
 
-<section class="about" id="about">
+<div class="strip">
  <div class="wrap">
-  <h2>A world that runs on its people</h2>
-  <p class="lead">Wrenhold is an online sandbox. What exists in the world is made, moved and sold by players. Start in a safe village, learn a trade, then head out where it gets risky.</p>
+  <div class="f"><b>Online sandbox</b><span>One shared, persistent world</span></div>
+  <div class="f"><b>No classes</b><span>You are what you make and train</span></div>
+  <div class="f"><b>7 skills</b><span>Gathering, crafting and the sword</span></div>
+  <div class="f"><b>Player market</b><span>Prices set by players</span></div>
+  <div class="f"><b>Windows PC</b><span>Free closed playtest, 18+</span></div>
+ </div>
+</div>
+
+<section class="river" id="world">
+ <div class="wrap">
+  <span class="eyebrow reveal">The world</span>
+  <h2 class="reveal">Two sides of one river</h2>
+  <p class="lead reveal">The first slice of Wrenhold is a small valley split by a river. A timber-framed village sits on the near bank, where nobody can hurt you. One wooden bridge leads across to the frontier, where the ore is richer and other players can attack.</p>
+
+  <div class="split">
+   <div class="side safe reveal">
+    <span class="pill">Safe · The Meadow</span>
+    <h3>Where every trip starts and ends</h3>
+    <p>Golden light, woodsmoke and busy workshops. Learn a trade here at your own pace.</p>
+    <ul>
+     <li><b>Guild clerk</b>: pick up contracts and get paid</li>
+     <li><b>Forge and carpentry bench</b>: turn raw goods into tools and weapons</li>
+     <li><b>Market board</b>: buy and sell with other players</li>
+     <li><b>Rented farm plots</b>: plant wheat that grows while you are away</li>
+     <li><b>Oak groves and herb patches</b>: easy first gathering, no tool needed for wood</li>
+    </ul>
+   </div>
+   <div class="side risk reveal">
+    <span class="pill">Risky · The Frontier</span>
+    <h3>Same world, colder light</h3>
+    <p>Fewer people, drier grass and the lantern glow of the mine. Any other player may attack you here.</p>
+    <ul>
+     <li><b>The mine</b>: iron veins and coal seams, about 90 seconds past the bridge</li>
+     <li><b>Wild boars</b>: hunt them for hides, but they fight back</li>
+     <li><b>Player combat</b>: you are safe until you cross the bridge's midpoint</li>
+     <li><b>Death has a cost</b>: part of your pack drops where you fall, for anyone to take</li>
+     <li><b>Respawn in the village</b>: you always wake up back on the safe bank</li>
+    </ul>
+   </div>
+  </div>
+
+  <div class="mapcard reveal">
+   <svg viewBox="0 0 600 340" role="img" aria-label="Map of the valley: village and farm plots on the west, river and bridge in the middle, boars and the mine on the east">
+    <rect width="600" height="340" fill="#e4efc8"/>
+    <rect x="300" width="300" height="340" fill="#d3d8c4"/>
+    <path d="M286 0C300 80 270 160 292 230S300 300 290 340h28C326 300 312 260 318 220S332 80 314 0z" fill="#7fb8d4"/>
+    <rect x="268" y="160" width="70" height="16" rx="3" fill="#a46b3e" stroke="#1d1430" stroke-width="2"/>
+    <path d="M150 168H268" stroke="#d9b779" stroke-width="8" stroke-dasharray="2 10" stroke-linecap="round"/>
+    <g fill="#5f9e4c"><circle cx="70" cy="250" r="12"/><circle cx="92" cy="270" r="10"/><circle cx="56" cy="278" r="10"/><circle cx="380" cy="210" r="9"/><circle cx="398" cy="228" r="8"/></g>
+    <g fill="#a8743f" stroke="#1d1430" stroke-width="2"><rect x="60" y="70" width="26" height="18"/><rect x="90" y="70" width="26" height="18"/><rect x="60" y="92" width="26" height="18"/><rect x="90" y="92" width="26" height="18"/></g>
+    <circle cx="150" cy="168" r="22" fill="#ffcf66" stroke="#1d1430" stroke-width="3"/><text x="150" y="173" text-anchor="middle" font-size="13" font-weight="900" fill="#1d1430" font-family="system-ui,sans-serif">⌂</text>
+    <g fill="#8bc46a"><circle cx="210" cy="110" r="5"/><circle cx="230" cy="96" r="5"/><circle cx="200" cy="80" r="5"/></g>
+    <g fill="#6a4a3a"><ellipse cx="430" cy="210" rx="9" ry="6"/><ellipse cx="470" cy="240" rx="9" ry="6"/><ellipse cx="450" cy="190" rx="9" ry="6"/></g>
+    <g fill="#5d6b84" stroke="#1d1430" stroke-width="2"><path d="M500 70l14-16 14 16z"/><path d="M530 92l14-16 14 16z"/><path d="M490 104l12-14 12 14z"/></g>
+    <g font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#1d1430">
+     <text x="30" y="24">THE MEADOW · SAFE</text><text x="400" y="24">THE FRONTIER · PVP</text>
+     <text x="122" y="206">Village centre</text><text x="54" y="62">Farm plots</text><text x="40" y="310">Oak grove</text><text x="184" y="70">Herbs</text>
+     <text x="270" y="152">Bridge</text><text x="420" y="270">Boars</text><text x="488" y="128">Mine</text>
+    </g>
+   </svg>
+   <dl>
+    <dt>Village to the bridge</dt><dd>About a minute on foot</dd>
+    <dt>Bridge to the mine</dt><dd>About a minute and a half, through open ground</dd>
+    <dt>Village to the mine</dt><dd>Under three minutes, there and back is a real decision</dd>
+    <dt>One crossing</dt><dd>The bridge is the only way over the river</dd>
+    <p class="cap">Layout from the current test build. Distances and positions are still being tuned.</p>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="loop" id="loop">
+ <div class="wrap">
+  <span class="eyebrow reveal">How you play</span>
+  <h2 class="reveal">A first evening in Wrenhold</h2>
+  <p class="lead reveal">There is no quest line to follow. You set your own goal, and the people around you shape what it is worth. A typical first session looks like this.</p>
+  <div class="timeline">
+   <div class="tl reveal"><span class="n">01 · THE GUILD BOARD</span>
+    <svg class="ico" viewBox="0 0 52 52"><rect x="6" y="8" width="40" height="34" rx="4" fill="#a46b3e" stroke="#fff7e8" stroke-width="2.5"/><rect x="11" y="13" width="14" height="10" fill="#fff7e8"/><rect x="28" y="15" width="13" height="12" fill="#ffcf66"/><rect x="13" y="27" width="12" height="10" fill="#ffb4a8"/><path d="M14 42v6M38 42v6" stroke="#fff7e8" stroke-width="3"/></svg>
+    <h3>Take a contract</h3><p>The guild clerk posts work: gather goods, deliver them to someone in the village, or hunt in the frontier. Finish it and get paid in coin.</p></div>
+   <div class="tl reveal"><span class="n">02 · GATHER</span>
+    <svg class="ico" viewBox="0 0 52 52"><path d="M10 42L34 18" stroke="#c9a27a" stroke-width="5" stroke-linecap="round"/><path d="M24 10q14-2 22 10l-6 2q-6-8-14-6z" fill="#9fb6c2" stroke="#fff7e8" stroke-width="2"/></svg>
+    <h3>Chop, mine and pick</h3><p>Cut oak logs, pick healing herbs, mine iron and coal. Tools wear down as you work, so a good pickaxe is worth keeping.</p></div>
+   <div class="tl reveal"><span class="n">03 · CRAFT</span>
+    <svg class="ico" viewBox="0 0 52 52"><path d="M8 36h30l6-8H14z" fill="#5b6f8c" stroke="#fff7e8" stroke-width="2.5"/><path d="M18 36v8h14v-8" fill="#5b6f8c" stroke="#fff7e8" stroke-width="2.5"/><path d="M30 6l8 8-12 12-8-8z" fill="#ffcf66" stroke="#fff7e8" stroke-width="2"/></svg>
+    <h3>Work the forge</h3><p>Smelt ore into ingots, saw logs into planks, then build up to tools and swords in a few steps. Each craft trains the skill you use.</p></div>
+   <div class="tl reveal"><span class="n">04 · TRADE</span>
+    <svg class="ico" viewBox="0 0 52 52"><path d="M26 6v40M12 46h28" stroke="#fff7e8" stroke-width="3"/><path d="M8 14h36" stroke="#fff7e8" stroke-width="3"/><path d="M8 14l-6 14h12zM44 14l-6 14h12z" fill="#ffcf66" stroke="#fff7e8" stroke-width="2"/></svg>
+    <h3>Sell on the market</h3><p>Post buy and sell orders on the market board. Other players fill them. There are no fixed shop prices for player goods: supply and demand set them.</p></div>
+   <div class="tl reveal"><span class="n">05 · FARM</span>
+    <svg class="ico" viewBox="0 0 52 52"><path d="M26 46V18" stroke="#8fcf6a" stroke-width="3"/><path d="M26 22c-8 0-12-6-12-12 8 0 12 6 12 12zM26 30c8 0 12-6 12-12-8 0-12 6-12 12z" fill="#8fcf6a"/><path d="M6 46h40" stroke="#c9a27a" stroke-width="4"/></svg>
+    <h3>Plant before you log off</h3><p>Rent a plot in the village and sow wheat. It grows in real time, about a day, so your harvest waits for you next session.</p></div>
+   <div class="tl reveal"><span class="n">06 · THE RIVER</span>
+    <svg class="ico" viewBox="0 0 52 52"><path d="M4 34q22-20 44 0" fill="none" stroke="#c9a27a" stroke-width="5"/><path d="M4 44q11-6 22 0t22 0" fill="none" stroke="#7fb8d4" stroke-width="3"/><circle cx="26" cy="14" r="6" fill="#ff7f8e"/></svg>
+    <h3>Cross, or don't</h3><p>The best ore is over the bridge. So are other players. Go alone, go with your guild, or buy what you need from someone braver.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="craft">
+ <div class="wrap">
+  <span class="eyebrow reveal">Crafting</span>
+  <h2 class="reveal">From rock to iron sword</h2>
+  <p class="lead reveal">Every item in the world was made by a player from raw goods. Here is the chain behind one sword, as it works in the current build.</p>
+  <div class="chain reveal">
+   <div class="col">
+    <div class="chip"><svg viewBox="0 0 34 34"><path d="M6 26l6-14 10-4 8 10-4 10z" fill="#8d9cb0" stroke="#fff7e8" stroke-width="2"/><circle cx="15" cy="18" r="2" fill="#c96b3a"/><circle cx="22" cy="20" r="2" fill="#c96b3a"/></svg><div>Iron ore + coal<small>Mined in the frontier</small></div></div>
+    <div class="chip"><svg viewBox="0 0 34 34"><rect x="4" y="12" width="26" height="10" rx="5" fill="#a46b3e" stroke="#fff7e8" stroke-width="2"/><circle cx="8" cy="17" r="3" fill="#e8c98f"/></svg><div>Oak logs<small>Chopped in the meadow</small></div></div>
+   </div>
+   <div class="arrow">→</div>
+   <div class="col">
+    <div class="chip"><svg viewBox="0 0 34 34"><path d="M5 22l5-8h14l5 8z" fill="#c3ccd6" stroke="#fff7e8" stroke-width="2"/></svg><div>Iron ingot → sword blade<small>Smithing at the forge</small></div></div>
+    <div class="chip"><svg viewBox="0 0 34 34"><rect x="5" y="10" width="24" height="5" fill="#e8c98f" stroke="#fff7e8" stroke-width="1.5"/><rect x="5" y="18" width="24" height="5" fill="#e8c98f" stroke="#fff7e8" stroke-width="1.5"/></svg><div>Planks → sword hilt<small>Carpentry at the bench</small></div></div>
+   </div>
+   <div class="arrow">→</div>
+   <div class="col">
+    <div class="chip done"><svg viewBox="0 0 34 34"><path d="M26 4l4 4-16 16-4-4z" fill="#dfe6ee" stroke="#fff7e8" stroke-width="1.5"/><path d="M8 22l4 4M6 28l4-4" stroke="#ffcf66" stroke-width="3" stroke-linecap="round"/></svg><div>Iron sword<small>Assembled by a smith, ready to sell or use</small></div></div>
+   </div>
+  </div>
+  <div class="skills reveal">
+   <span class="sk-g">Mining</span><span class="sk-g">Woodcutting</span><span class="sk-g">Herbalism</span><span class="sk-g">Farming</span>
+   <span class="sk-c">Smithing</span><span class="sk-c">Carpentry</span><span class="sk-f">Swordsmanship</span>
+  </div>
+  <p class="cap" style="margin-top:1rem">Skills grow the more you use them. Recipes and numbers are still being balanced.</p>
+ </div>
+</section>
+
+<section class="pillars">
+ <div class="wrap">
+  <span class="eyebrow reveal">What makes it different</span>
+  <h2 class="reveal">A world that runs on its people</h2>
   <div class="cards">
-   <div class="card"><div class="ic">⛏️</div><h3>Gather</h3><p>Mine ore, cut timber and pick herbs. Tools wear down, so every trip counts.</p></div>
-   <div class="card"><div class="ic">🔨</div><h3>Craft</h3><p>Turn raw goods into tools, gear and supplies. Skills grow the more you use them.</p></div>
-   <div class="card"><div class="ic">⚖️</div><h3>Trade</h3><p>Sell on a player market and hand in contracts for coin. Prices are set by players, not the game.</p></div>
-   <div class="card"><div class="ic">🏰</div><h3>Join a guild</h3><p>Team up on guild contracts and share the work and the reward.</p></div>
+   <div class="card reveal"><div class="ic" style="background:#ffe08a"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="12" fill="#ffcf66" stroke="#1d1430" stroke-width="3"/><path d="M17 10v14M13 13h6a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h6" stroke="#1d1430" stroke-width="2.5" fill="none"/></svg></div><h3>A fair, tracked economy</h3><p>Every coin and item is recorded on the server. Nothing appears from nowhere and nothing gets duplicated, so what you earn holds its value.</p></div>
+   <div class="card reveal"><div class="ic" style="background:#c4d4ff"><svg viewBox="0 0 34 34"><circle cx="11" cy="12" r="5" fill="#fff" stroke="#1d1430" stroke-width="2.5"/><circle cx="23" cy="12" r="5" fill="#fff" stroke="#1d1430" stroke-width="2.5"/><path d="M3 28c0-6 4-9 8-9s8 3 8 9M15 28c0-6 4-9 8-9s8 3 8 9" fill="#c4d4ff" stroke="#1d1430" stroke-width="2.5"/></svg></div><h3>Guilds matter</h3><p>Team up on guild contracts, split the work and share the reward. Some trips are easier with friends watching your back.</p></div>
+   <div class="card reveal"><div class="ic" style="background:#ffd0e0"><svg viewBox="0 0 34 34"><path d="M17 4l11 5v8c0 7-5 11-11 13C11 28 6 24 6 17V9z" fill="#ffb4a8" stroke="#1d1430" stroke-width="2.5"/><path d="M12 17l4 4 6-8" stroke="#1d1430" stroke-width="2.5" fill="none"/></svg></div><h3>Risk you choose</h3><p>Combat with other players only happens across the river. Stay in the meadow and nobody can touch you. Cross it and every trip is a bet.</p></div>
+   <div class="card reveal"><div class="ic" style="background:#b8f0c8"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="12" fill="#fff" stroke="#1d1430" stroke-width="2.5"/><path d="M17 10v7l5 3" stroke="#1d1430" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div><h3>Fits around your life</h3><p>Crops grow while you are away and nothing punishes you for logging off. Play for twenty minutes or an evening.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="look">
+ <div class="wrap grid">
+  <div>
+   <span class="eyebrow reveal">The look we are aiming for</span>
+   <h2 class="reveal">Storybook valley, anime light</h2>
+   <p class="lead reveal">Think a warm, hand-painted version of an old river valley: timber-framed houses, oak woods, grain fields and lanterns, with soft toon shading and big expressive skies. The frontier is the same world with colder light and less life in it. Danger shows in the colour, not in gore.</p>
+   <div class="swatches reveal" aria-label="Colour palette">
+    <i style="background:#7fb262"></i><i style="background:#f6dca4"></i><i style="background:#c8553d"></i><i style="background:#4f6b8a"></i><i style="background:#ffcf66"></i><i style="background:#8c9277"></i>
+   </div>
+   <p class="cap reveal">Everything on this page is placeholder art drawn for the website. Final game art is still in production.</p>
+  </div>
+  <div class="vignette reveal">
+   <svg viewBox="0 0 400 300" aria-label="Illustration: a lantern-lit timber-framed house at dusk">
+    <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a6b"/><stop offset=".6" stop-color="#c4648f"/><stop offset="1" stop-color="#ffb38a"/></linearGradient></defs>
+    <rect width="400" height="300" fill="url(#dusk)"/>
+    <g fill="#fff8dd"><circle cx="40" cy="30" r="1.6"/><circle cx="120" cy="50" r="1.2"/><circle cx="300" cy="24" r="1.6"/><circle cx="360" cy="70" r="1.2"/><circle cx="220" cy="40" r="1"/></g>
+    <circle cx="320" cy="80" r="22" fill="#fff6d8"/>
+    <path d="M0 220Q100 190 200 215T400 205V300H0z" fill="#5f8f4e"/>
+    <use href="#house" x="110" y="90" width="170" height="170"/>
+    <use href="#oak" x="10" y="140" width="100" height="130"/>
+    <use href="#oak" x="300" y="150" width="90" height="117"/>
+    <circle cx="196" cy="206" r="60" fill="url(#glow)" class="lantern"/>
+    <path d="M0 270Q200 250 400 270V300H0z" fill="#3d2a5a"/>
+   </svg>
   </div>
  </div>
 </section>
 
 <section class="play" id="playtest">
  <div class="wrap">
-  <h2>Help us test the first slice</h2>
-  <p class="lead">We are opening a small, invite-only playtest. It is an early build, so expect bugs, wipes and rough edges. Your play will shape what comes next.</p>
-  <div class="facts"><span class="fact">18 and over</span><span class="fact">Windows PC</span><span class="fact">Free, no real money</span><span class="fact">15 to 28 February 2027</span><span class="fact">Sign-ups close 31 January</span></div>
+  <span class="eyebrow reveal">Closed playtest</span>
+  <h2 class="reveal">Help us test the first slice</h2>
+  <p class="lead reveal">We are opening a small, invite-only playtest. It is an early build, so expect bugs, wipes and rough edges. Your play will shape what comes next.</p>
+  <div class="count reveal" id="count" aria-live="off">
+   <div><b id="cd-d">–</b><span>days</span></div><div><b id="cd-h">–</b><span>hours</span></div><div><b id="cd-m">–</b><span>minutes</span></div>
+  </div>
+  <p class="cap reveal" style="opacity:.7">Until the target start, 15 February 2027.</p>
+  <div class="facts reveal"><span class="fact">18 and over</span><span class="fact">Windows PC</span><span class="fact">Free, no real money</span><span class="fact">15 to 28 February 2027</span><span class="fact">Sign-ups close 31 January</span></div>
   <div class="steps">
-   <div class="step"><strong>Sign up</strong><br>Fill in the short form. It takes about two minutes.</div>
-   <div class="step"><strong>Get an invite</strong><br>We email invites around 1 February. Sign-up does not guarantee a place.</div>
-   <div class="step"><strong>Download</strong><br>Download links go out around 10 February.</div>
-   <div class="step"><strong>Play and tell us</strong><br>Play a first 15-minute path, then a short survey. Testers get a cosmetic founder badge.</div>
+   <div class="step reveal"><small>Now to 31 January</small><strong>Sign up</strong><br>Fill in the short form. It takes about two minutes.</div>
+   <div class="step reveal"><small>Around 1 February</small><strong>Get an invite</strong><br>We email invites. Sign-up does not guarantee a place.</div>
+   <div class="step reveal"><small>Around 10 February</small><strong>Download</strong><br>Download links go out by email.</div>
+   <div class="step reveal"><small>15 to 28 February</small><strong>Play and tell us</strong><br>Play a first 15-minute path, then a short survey. Testers get a cosmetic founder badge.</div>
   </div>
   <p style="margin-top:2.4rem"><a class="btn main" href="https://tally.so/r/PR60ad?source=website">Sign up for the playtest</a></p>
   <div class="note"><strong>Dates.</strong> These are our target dates and may move later if the build needs more time. We will tell everyone who signs up.<br><br><strong>About the art.</strong> Everything you see on this page is placeholder art and will be replaced. Please read the <a href="/privacy/">privacy notice</a> and <a href="/consent/">consent form</a> before you sign up. They are drafts, not yet reviewed by a lawyer.</div>
+ </div>
+</section>
+
+<section class="later">
+ <div class="wrap">
+  <span class="eyebrow reveal">Further down the road</span>
+  <h2 class="reveal">Ideas we are exploring</h2>
+  <p class="lead reveal">The playtest is a small first slice. These are directions we would like to take Wrenhold if the slice works. They are ideas, not promises, and none of them are in the playtest.</p>
+  <div class="ideas">
+   <div class="idea reveal"><h3>More of the map</h3><p>New regions beyond the valley, and a dangerous war zone with higher stakes.</p></div>
+   <div class="idea reveal"><h3>More ways to fight</h3><p>Bows, magic and learnable weapon skills.</p></div>
+   <div class="idea reveal"><h3>Dungeons</h3><p>Instanced dungeons with better gear for those who clear them.</p></div>
+   <div class="idea reveal"><h3>Homes and settlements</h3><p>Building, housing, and camps that grow into towns.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="faq" id="faq">
+ <div class="wrap" style="max-width:52rem">
+  <span class="eyebrow">Questions</span>
+  <h2>Before you sign up</h2>
+  <details><summary>What kind of game is Wrenhold?</summary><p>An online sandbox game in a stylised, anime-toon look. You gather, craft, farm and trade in a world shared with other players, take guild contracts, and choose when to risk the frontier, where players can fight.</p></details>
+  <details><summary>Does the playtest cost anything?</summary><p>No. The playtest is free and there is nothing to buy with real money.</p></details>
+  <details><summary>What do I need to play?</summary><p>A Windows PC and an internet connection. You must be 18 or over. We are still measuring the build, so minimum specs are not final yet.</p></details>
+  <details><summary>Will my progress carry over?</summary><p>Don't count on it. This is an early build and we may wipe characters and items during or after the test. Testers do get a cosmetic founder badge.</p></details>
+  <details><summary>Is sign-up a guaranteed place?</summary><p>No. The first test is small. We send invites around 1 February and tell everyone who signed up either way if the dates move.</p></details>
+  <details><summary>What happens to my data?</summary><p>Read the <a href="/privacy/">privacy notice</a> and the <a href="/consent/">consent form</a>. Both are drafts that have not yet been reviewed by a lawyer.</p></details>
+ </div>
+</section>
+
+<section class="final">
+ <div class="wrap">
+  <h2>The bridge is waiting</h2>
+  <p style="font-weight:700;max-width:34rem;margin:0 auto 1.8rem;color:#fff8ec;text-shadow:0 2px 8px #1d143099">Sign up for the closed playtest, 15 to 28 February 2027. Sign-ups close 31 January.</p>
+  <a class="btn main" href="https://tally.so/r/PR60ad?source=website">Join the playtest</a>
  </div>
 </section>
 
@@ -149,5 +564,26 @@ footer a{margin:0 .7rem;color:var(--gold)}
  Wrenhold is in early development. Follow along: <strong>@wrenholdgame</strong> on YouTube and X.<br>
  <a href="/privacy/">Privacy notice</a><a href="/consent/">Consent form</a>
 </footer>
+
+<script>
+(function(){
+ var nav=document.getElementById('nav');
+ function onScroll(){nav.classList.toggle('solid',window.scrollY>40)}
+ onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+ var els=document.querySelectorAll('.reveal');
+ if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(function(el){io.observe(el)});
+ }else{els.forEach(function(el){el.classList.add('in')})}
+ var target=Date.UTC(2027,1,15,0,0,0);
+ function tick(){
+  var ms=Math.max(0,target-Date.now()),m=Math.floor(ms/60000);
+  document.getElementById('cd-d').textContent=Math.floor(m/1440);
+  document.getElementById('cd-h').textContent=Math.floor(m%1440/60);
+  document.getElementById('cd-m').textContent=m%60;
+ }
+ tick();setInterval(tick,30000);
+})();
+</script>
 </body>
 </html>
