@@ -1,0 +1,15 @@
+Free CC0 assets for the Wrenhold website's 3D village. Not part of the game repository.
+Downloaded 9 December 2026 from the official sites. Only model and image files were kept.
+
+kenney-fantasy-town-kit/  (167 GLB models + 2 textures)
+  Fantasy Town Kit 2.0 by Kenney (www.kenney.nl)
+  Source: https://kenney.nl/assets/fantasy-town-kit
+  License: Creative Commons Zero (CC0) http://creativecommons.org/publicdomain/zero/1.0/
+  (as stated in the pack's own License.txt)
+
+polyhaven-hdri/kloofendal_48d_partly_cloudy_puresky_1k.hdr
+  "Kloofendal 48d Partly Cloudy (Pure Sky)" by Greg Zaal, sky edits by Jarod Guest
+  Source: https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+  License: CC0 (all Poly Haven assets, https://polyhaven.com/license)
+
+Credit is not required under CC0, but naming the authors is good manners.

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Credits: 3D models are the Fantasy Town Kit by Kenney (www.kenney.nl), licence CC0 1.0 (public domain), https://kenney.nl/assets/fantasy-town-kit . Hero uses three.js (MIT). -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wrenhold: a sandbox world of trade, craft and guilds</title>
@@ -220,6 +221,21 @@ footer a{margin:0 .7rem;color:var(--gold)}
  .castrow .who:last-child{grid-column:1/-1;max-width:60%;justify-self:center}
  .btns .btn{padding:.75rem 1.4rem;font-size:.98rem}
 }
+
+/* 3D hero layer: sits above the drawn scene, hidden until ready */
+.gl{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.gl canvas{display:block}
+.hero .scene{transition:opacity 1.2s ease}
+.hero.gl-on .gl{opacity:1}
+.hero.gl-on .scene,.hero.gl-on .petal{opacity:0}
+.hero::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 70%,transparent 55%,rgba(29,20,48,.35) 100%)}
+.hero.gl-on h1{font-size:clamp(3.2rem,10vw,6.4rem)}
+.hero.gl-on .heroText{padding-top:clamp(5rem,11vh,7rem)}
+.seasons{display:none;position:absolute;z-index:4;left:50%;bottom:1rem;transform:translateX(-50%);gap:.5rem;padding:.4rem;border-radius:99px;background:#1d1430b8;border:2px solid #ffffff40}
+.hero.gl-on .seasons{display:flex}
+.seasons button{font:inherit;font-weight:800;font-size:.9rem;color:var(--paper);background:transparent;border:0;border-radius:99px;padding:.45rem 1rem;cursor:pointer}
+.seasons button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.hero.gl-on .ph{bottom:4.2rem}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
@@ -965,6 +981,8 @@ footer a{margin:0 .7rem;color:var(--gold)}
 </g>
 </svg>
 
+ <div class="gl" id="gl"></div>
+
  <div class="heroText">
   <span class="badge"><i></i>Closed playtest · 15 to 28 February 2027</span>
   <h1>Wrenhold</h1>
@@ -974,7 +992,13 @@ footer a{margin:0 .7rem;color:var(--gold)}
    <a class="btn alt" href="#world">Explore the world ↓</a>
   </div>
  </div>
- <span class="ph">Placeholder art. Final art is still to come.</span>
+ <div class="seasons" role="group" aria-label="Choose a season for the 3D scene">
+  <button type="button" data-s="spring" aria-pressed="true">🌸 Spring</button>
+  <button type="button" data-s="summer" aria-pressed="false">☀️ Summer</button>
+  <button type="button" data-s="autumn" aria-pressed="false">🍁 Autumn</button>
+  <button type="button" data-s="winter" aria-pressed="false">❄️ Winter</button>
+ </div>
+ <span class="ph">Placeholder art. Final art is still to come. Seasons are a concept preview, not in the playtest.</span>
 </header>
 
 <div class="strip">
@@ -1898,6 +1922,7 @@ footer a{margin:0 .7rem;color:var(--gold)}
    <div class="idea reveal"><svg class="ii" viewBox="0 0 40 40"><path d="M8 4q20 16 0 32" fill="none" stroke="#a46b3e" stroke-width="3.5"/><path d="M8 4v32" stroke="#fff7e8" stroke-width="1.5"/><path d="M6 20h26" stroke="#dfe6ee" stroke-width="2.5"/><path d="M32 20l-6-4v8z" fill="#dfe6ee"/><circle cx="30" cy="8" r="4" fill="#7fd3ff"/></svg><h3>More ways to fight</h3><p>Bows, magic and learnable weapon skills.</p></div>
    <div class="idea reveal"><svg class="ii" viewBox="0 0 40 40"><path d="M6 36V16a14 14 0 0 1 28 0v20z" fill="#3a3446" stroke="#1d1430" stroke-width="2.5"/><path d="M12 36V18a8 8 0 0 1 16 0v18z" fill="#140e22"/><circle cx="16" cy="24" r="1.6" fill="#ff7f8e"/><circle cx="23" cy="24" r="1.6" fill="#ff7f8e"/></svg><h3>Dungeons</h3><p>Instanced dungeons with better gear for those who clear them.</p></div>
    <div class="idea reveal"><svg class="ii" viewBox="0 0 40 40"><path d="M6 36V18L20 6l14 12v18z" fill="#f6dca4" stroke="#1d1430" stroke-width="2.5" stroke-linejoin="round"/><path d="M2 20L20 4l18 16" fill="none" stroke="#c8553d" stroke-width="4" stroke-linecap="round"/><rect x="16" y="24" width="8" height="12" fill="#6b4429"/></svg><h3>Homes and settlements</h3><p>Building, housing, and camps that grow into towns.</p></div>
+   <div class="idea reveal"><h3>A world through the seasons</h3><p>The village in the top scene changes with spring, summer, autumn and winter. A living calendar is an idea, not a promise.</p></div>
   </div>
  </div>
 </section>
@@ -1927,6 +1952,7 @@ footer a{margin:0 .7rem;color:var(--gold)}
 <footer>
  Wrenhold is in early development. Follow along: <strong>@wrenholdgame</strong> on YouTube and X.<br>
  <a href="/privacy/">Privacy notice</a><a href="/consent/">Consent form</a>
+ <br><small style="opacity:.7">3D village models: Fantasy Town Kit by <a href="https://kenney.nl" rel="noopener">Kenney</a> (CC0, public domain). Placeholder art.</small>
 </footer>
 
 <script>
@@ -1953,6 +1979,43 @@ footer a{margin:0 .7rem;color:var(--gold)}
   document.getElementById('cd-m').textContent=m%60;
  }
  tick();setInterval(tick,30000);
+})();
+</script>
+
+<script>
+/* 3D hero: loads only on capable desktop browsers; otherwise the drawn scene stays */
+(function(){
+ var hero=document.getElementById('top'),glHost=document.getElementById('gl'),gl=null;
+ var order=['spring','summer','autumn','winter'],cur=0,timer=null;
+ var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function set(s){
+  cur=order.indexOf(s);
+  var b=document.querySelectorAll('.seasons button');
+  for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',b[i].getAttribute('data-s')===s?'true':'false');
+  if(gl)gl.setSeason(s);
+ }
+ function auto(){if(reduce)return;clearInterval(timer);timer=setInterval(function(){set(order[(cur+1)%4])},9000)}
+ document.querySelectorAll('.seasons button').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-s'));auto()})});
+ function glOk(){
+  try{
+   if(reduce)return false;
+   var c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))return false;
+   if(window.matchMedia('(pointer:coarse)').matches||window.innerWidth<820)return false;
+   if(navigator.deviceMemory&&navigator.deviceMemory<4)return false;
+   if(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<4)return false;
+   if(navigator.connection&&navigator.connection.saveData)return false;
+   return true;
+  }catch(e){return false}
+ }
+ function load3d(){
+  import('./scene.js').then(function(m){
+   Promise.resolve(m.start(glHost,{season:order[cur],onReady:function(){hero.classList.add('gl-on');auto()},onLost:function(){hero.classList.remove('gl-on');clearInterval(timer);gl=null}})).then(function(g){gl=g});
+  }).catch(function(e){hero.classList.remove('gl-on');gl=null;if(window.console)console.error(e)});
+ }
+ if(glOk()){
+  var go=function(){(window.requestIdleCallback||function(f){setTimeout(f,300)})(load3d)};
+  if(document.readyState==='complete')go();else window.addEventListener('load',go);
+ }
 })();
 </script>
 </body>
