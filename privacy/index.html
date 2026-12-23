@@ -28,15 +28,19 @@
 <tbody>
 <tr>
 <td>Email address (verified), or a device identifier if you use device login</td>
-<td>Create and secure your account. Held only in Nakama's account table.</td>
+<td>Create and secure your account. It is kept in the account table of our game server software (Nakama). Sign-up answers, tester and invite lists, support mail, email delivery records and database backups can also hold it.</td>
 </tr>
 <tr>
 <td>Age confirmation</td>
 <td>We ask you to tick that you are 18 or over; under-18s are refused. We do not ask for or store your date of birth: we keep only a yes/no 18+ confirmation and the time you gave it.</td>
 </tr>
 <tr>
-<td>Display name</td>
+<td>Display name and the character look you choose</td>
 <td>Shown to other players</td>
+</tr>
+<tr>
+<td>Leaderboard places and scores (gathering, crafting, contracts, trading, harvesting)</td>
+<td>Shown to other players with your display name. You can hide your name in the game; your place and score still show.</td>
 </tr>
 <tr>
 <td>Pseudonymous player_id</td>
@@ -59,16 +63,20 @@
 <td>Moderation</td>
 </tr>
 <tr>
-<td>Session start and end; analytics events (contract completed, craft, trade, death, return next day)</td>
+<td>Session start and end; analytics events (such as contracts, gathering, crafts, trades, deaths, areas entered and whether you come back), and a label if you are a friend, staff or a test account</td>
 <td>Understand whether the game works and is fun</td>
 </tr>
 <tr>
-<td>Crash reports</td>
-<td>Fix bugs</td>
+<td>Crash and problem reports, only if you email them to us</td>
+<td>Fix bugs. If the game crashes, the next time you start it we ask whether to make a report. You can also make one from the pause menu ("Report a problem"). The screen lists the files first. The game does not upload reports. It saves the report as a file on your computer, and nothing is sent unless you choose to email us that file as a reply to your invitation.<br><br>A report can hold: the game's log, which includes your account ID; the game's build number; your Windows version, processor, graphics card and driver; anything you type in the comment box; and, for a crash, the crash file. The crash file is a snapshot of the game's memory, so it may contain game data or your sign-in session. The game removes your Windows user name from the text files, but not from the crash file. Please don't type personal details in the comment box. A report you email reaches our mailbox with your email address. We use it only to fix bugs.</td>
 </tr>
 <tr>
 <td>IP address in server logs</td>
 <td>Security and abuse handling; kept at most 30 days</td>
+</tr>
+<tr>
+<td>Sign-in attempts: a count stored against scrambled codes made from your email or device identifier and your IP address</td>
+<td>Slow down password guessing. The email, device identifier and IP address themselves are not stored with the count.</td>
 </tr>
 <tr>
 <td>Optional session recording or observation, only if you tick the separate box on the consent form</td>
@@ -77,16 +85,16 @@
 </tbody>
 </table>
 <h3>Playtest sign-up form</h3>
-<p>We use Tally (Tally BV, which stores data in the EU) for the playtest sign-up form. It collects your email address, country, time zone, PC hardware, Discord name and the times you can play. We use these only to select and contact testers. They are deleted 90 days after the playtest ends. You can withdraw at any time by emailing the contact address below.</p>
+<p>We use Tally (Tally BV, which stores data in the EU) for the playtest sign-up form. It collects your 18+ confirmation, email address, country, time zone, PC hardware, the times you can play, how you know Jeremy Chin, where you heard about the test, how much you play and which similar games, your preferred language, your Discord name and any notes you add (some of these are optional), and your agreement to these terms with the time. We use these only to select, contact and support testers and to understand the test's results. They are deleted 90 days after the playtest ends. You can withdraw at any time by emailing the contact address below.</p>
 <h2>4. Legal basis and consent</h2>
-<p>We rely on your consent, given on the consent form, and on what is needed to run the playtest you signed up for. Under the PDPA, consent or another permitted ground is understood to be needed to process personal data in commercial transactions (verify). If any tester is in the EU or UK, the GDPR may apply (verify), and our lawful bases would be consent (Article 6(1)(a)) and legitimate interests in security and fixing bugs (Article 6(1)(f)) (verify). You may withdraw consent at any time (verify); see section 9. Whether consent given in a playtest is valid and freely given is a legal question (verify).</p>
+<p>We rely on your consent, given on the consent form, and on what is needed to run the playtest you signed up for. Under the PDPA, consent or another permitted ground is understood to be needed to process personal data in commercial transactions (verify). If any tester is in the EU or UK, the GDPR may apply (verify), and our lawful bases would be consent (Article 6(1)(a)) and legitimate interests in security and fixing bugs (Article 6(1)(f)) (verify). You may withdraw consent at any time (verify); see section 10. Whether consent given in a playtest is valid and freely given is a legal question (verify).</p>
 <h2>5. How the PDPA principles apply</h2>
 <p>Malaysia's PDPA sets seven principles (verify). Our intent for each:</p>
 <ul>
 <li><strong>Notice and choice:</strong> this notice, given before you join (verify).</li>
 <li><strong>General:</strong> we process only data needed for the playtest, with your consent (verify).</li>
 <li><strong>Disclosure:</strong> we share data only with the providers in section 6, and as the law requires (verify).</li>
-<li><strong>Security:</strong> see section 8 (verify).</li>
+<li><strong>Security:</strong> see section 9 (verify).</li>
 <li><strong>Retention:</strong> we keep data no longer than needed; see section 7 (verify).</li>
 <li><strong>Data integrity:</strong> you can ask us to correct inaccurate data (verify).</li>
 <li><strong>Access:</strong> you can ask to see and correct your data (verify).</li>
@@ -98,6 +106,8 @@
 <li>Email delivery: Amazon Web Services (Amazon SES) in Sydney, Australia, which receives your email address to send signup and account emails.</li>
 <li>Game download: Cloudflare (R2 storage), which receives your IP address and the invite-linked download request when you download or update the game; it does not receive your name or email address. [Confirm the region and Cloudflare's data processing terms with the lawyer.]</li>
 <li>Backups: Cloudflare R2 [confirm the region with the lawyer].</li>
+<li>Sign-up form: Tally (Tally BV), which stores your sign-up answers in the EU.</li>
+<li>Our mailbox: Google (Gmail), which holds emails you send us, including any crash or problem report you attach [confirm the region with the lawyer].</li>
 <li>Build and development tooling, which should not receive your email or name.</li>
 </ul>
 <p>We do not sell personal data and show no advertising.</p>
@@ -115,8 +125,12 @@
 <td>At most 30 days</td>
 </tr>
 <tr>
-<td>Nightly database backups</td>
-<td>30 days</td>
+<td>Sign-in attempt counts</td>
+<td>Cleared about a day after the last attempt, the next time anyone signs in</td>
+</tr>
+<tr>
+<td>Database backups, and the separate records of deletions and bans we keep for restoring them</td>
+<td>Older nightly copies are deleted after 30 days, but the newest copy and these records can stay longer. Jeremy Chin will delete every remaining copy 90 days after the playtest ends. Until then, a backup may still contain deleted messages and report text. If we restore a backup, we reapply recorded deletions before anyone can play again.</td>
 </tr>
 <tr>
 <td>Email, 18+ attestation and time, display name</td>
@@ -128,7 +142,7 @@
 </tr>
 <tr>
 <td>Copies of reported chat messages</td>
-<td>When the sender's account is deleted, the copied text is erased. Deleting only the reporter's account leaves it. Report numbers, message IDs, player IDs, reasons and times remain until the playtest database is removed, 90 days after the playtest ends (verify). Nightly backups (30 days) can still hold older copies of both; if we restore one, we reapply recorded deletions first.</td>
+<td>When the sender's account is deleted, the copied text is erased. Deleting only the reporter's account leaves it. Report numbers, message IDs, player IDs, reasons and times remain until the playtest database is removed, 90 days after the playtest ends (verify). Database backups can still hold older copies of both until they are deleted, as the backups row above says.</td>
 </tr>
 <tr>
 <td>Gameplay records and ledger (pseudonymous)</td>
@@ -139,7 +153,7 @@
 <td>Deleted 90 days after the playtest ends</td>
 </tr>
 <tr>
-<td>Crash reports</td>
+<td>Crash and problem reports you emailed, including the emails and any copies we downloaded</td>
 <td>Deleted 90 days after the playtest ends</td>
 </tr>
 <tr>
@@ -150,7 +164,7 @@
 </table>
 <p>The playtest may wipe or roll back data at any time.</p>
 <h2>8. Transfers outside Malaysia</h2>
-<p>Data is held on servers at DigitalOcean, Singapore (SGP1), your email address is passed to Amazon SES in Sydney, Australia, to send account emails, the game download is delivered by Cloudflare (your IP address is seen when you download), and backups are held at Cloudflare R2 [confirm the region with the lawyer]. The PDPA restricts transfers outside Malaysia unless conditions are met, and the rules and permitted places may have changed (verify). If you are in the EU or UK, sending data to Malaysia or Singapore is a restricted transfer under the GDPR and needs a safeguard or your explicit consent (verify). Your consent to these transfers is requested on the consent form.</p>
+<p>Data is held on servers at DigitalOcean, Singapore (SGP1), your email address is passed to Amazon SES in Sydney, Australia, to send account emails, the game download is delivered by Cloudflare (your IP address is seen when you download), backups are held at Cloudflare R2 [confirm the region with the lawyer], sign-up answers are held by Tally in the EU, and emails you send us, including any crash or problem report, are held by Google (Gmail) [confirm the region with the lawyer]. The PDPA restricts transfers outside Malaysia unless conditions are met, and the rules and permitted places may have changed (verify). If you are in the EU or UK, sending data to Malaysia or Singapore is a restricted transfer under the GDPR and needs a safeguard or your explicit consent (verify). Your consent to these transfers is requested on the consent form.</p>
 <h2>9. Security and breaches</h2>
 <p>Emails are kept separate from game data, game data uses a pseudonymous ID, and logs do not contain emails. Access to servers is limited to Jeremy Chin for administration; automated tools and AI agents deploy with scoped credentials and do not read player data, and agents work on test data only. If a breach puts your data at risk, we intend to tell you and any required regulator promptly. Whether and when notification is legally required, in Malaysia (under any amended PDPA) or under the GDPR (72 hours to the regulator), must be checked (verify).</p>
 <h2>10. Your rights and how to ask</h2>
@@ -164,7 +178,7 @@
 <p>We will tell testers about material changes by email before they take effect, and update the date below.</p>
 <h2>14. Contact</h2>
 <p>Jeremy Chin, jeremy.wtoday@gmail.com, Malaysia (postal address to be added).</p>
-<p>Last updated: 22 December 2026</p>
+<p>Last updated: 23 December 2026</p>
 </main>
 <footer>Wrenhold &middot; Contact: <a href="mailto:jeremy.wtoday@gmail.com">jeremy.wtoday@gmail.com</a></footer>
 </body>
