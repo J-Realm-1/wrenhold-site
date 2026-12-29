@@ -1956,6 +1956,24 @@ footer a{margin:0 .7rem;color:var(--gold)}
 
 <script>
 (function(){
+ var source=new URLSearchParams(location.search).get('source');
+ // Inner pages link home without a query string.
+ if(source===null && document.referrer){
+  var from=new URL(document.referrer);
+  if(from.origin===location.origin)source=from.searchParams.get('source');
+ }
+ if(!source || !/^[A-Za-z0-9-]{1,40}$/.test(source))return;
+ document.querySelectorAll('a[href]').forEach(function(link){
+  var url=new URL(link.href);
+  var form=url.origin==='https://tally.so' && url.pathname==='/r/PR60ad';
+  var inner=url.origin===location.origin && (url.pathname==='/privacy/' || url.pathname==='/consent/');
+  if(!form && !inner)return;
+  url.searchParams.set('source',source);
+  link.href=url.href;
+ });
+})();
+
+(function(){
  var nav=document.getElementById('nav');
  function onScroll(){nav.classList.toggle('solid',window.scrollY>40)}
  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
