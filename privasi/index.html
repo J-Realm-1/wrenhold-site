@@ -59,7 +59,11 @@
 </tr>
 <tr>
 <td>Mesej sembang</td>
-<td>Kami menapis sembang kampung dan sembang bilik mesyuarat persendirian, dan menyimpan setiap mesej yang dihantar dalam kedua-duanya, walaupun tiada sesiapa melaporkannya: teks yang dihantar, nama pengguna dan ID akaun anda, ID mesej, bilik dan masa, supaya kami dapat mengendalikan laporan. Pemain lain dalam bilik itu melihat mesej anda secara langsung kecuali jika mereka telah menyekat anda. Sila jangan masukkan butiran peribadi dalam sembang. Apabila seseorang melaporkan sesuatu mesej, kami menyimpan salinan berasingan teks yang dihantar, ID pemain penghantar dan pelapor, nombor mesej dan nombor laporan, sebab dan masa. Bahagian 7 menyatakan bila setiap satunya dipadamkan.</td>
+<td>Kami menapis semua sembang: sembang kampung, bilik mesyuarat persendirian, sembang persendirian antara dua pemain, sembang berkumpulan dan sembang syarikat. Kami menyimpan setiap mesej yang dihantar dalam mana-mana sembang itu, walaupun tiada sesiapa melaporkannya: teks yang dihantar, nama pengguna dan ID akaun anda, ID mesej, bilik dan masa, supaya kami dapat mengendalikan laporan. Pemain lain dalam sesuatu sembang melihat mesej anda kecuali jika mereka telah menyekat anda. Hanya pemain yang telah menyertai sembang persendirian, berkumpulan atau syarikat boleh membacanya, dan mereka tidak melihat apa yang ditulis sebelum mereka menyertainya. “Persendirian” tidak bermaksud tersembunyi daripada kami: Jeremy Chin boleh membaca mesej yang disimpan, dan berbuat demikian hanya untuk mengendalikan laporan, kebimbangan keselamatan atau kewajipan undang-undang. Sila jangan masukkan butiran peribadi dalam sembang. Apabila seseorang melaporkan sesuatu mesej, kami menyimpan salinan berasingan teks yang dihantar, ID pemain penghantar dan pelapor, nombor mesej dan nombor laporan, sebab dan masa. Bahagian 7 menyatakan bila setiap satunya dipadamkan.</td>
+</tr>
+<tr>
+<td>Sembang persendirian, sembang berkumpulan dan sembang syarikat, serta syarikat (kumpulan rakan yang bernama)</td>
+<td>Siapa yang berada dalam setiap sembang dan syarikat, siapa yang menjemput siapa, jawapan dan masanya, mengikut ID pemain; nama syarikat yang dipilih oleh pemain, dan laporan tentang nama itu. Jika anda menolak sesuatu jemputan, pemain yang menjemput tidak diberitahu.</td>
 </tr>
 <tr>
 <td>Laporan, tindakan menyenyapkan pemain, larangan, dan log tindakan kami</td>
@@ -101,7 +105,7 @@
 <h2>6. Siapa yang melihat data anda</h2>
 <ul>
 <li>Jeremy Chin, yang memutuskan tindakan penyederhanaan, termasuk larangan. Tindakan pentadbir (larangan, menyenyapkan pemain, mengembalikan barang kepada keadaan terdahulu) direkodkan.</li>
-<li>Pemain lain, yang melihat nama paparan, rupa watak, mesej sembang dan markah papan pendahulu anda.</li>
+<li>Pemain lain, yang melihat nama paparan, rupa watak dan markah papan pendahulu anda, serta mesej dalam sembang yang dikongsi dengan anda. Papan syarikat awam menunjukkan nama syarikat, bilangan ahli dan kemajuannya, bukan siapa ahlinya.</li>
 <li>Penyedia pengehosan: DigitalOcean, Singapura.</li>
 <li>Penghantaran e-mel: Amazon Web Services (Amazon SES) di Sydney, Australia, yang menerima alamat e-mel anda untuk menghantar e-mel pendaftaran dan akaun.</li>
 <li>Muat turun permainan dan sandaran: Cloudflare (storan R2). Cloudflare menerima alamat IP anda dan permintaan muat turun apabila anda memuat turun atau mengemas kini permainan, dan menyimpan salinan sandaran pangkalan data kami yang disulitkan. Cloudflare mungkin menyimpannya di luar Malaysia; kami tidak menetapkan satu negara tertentu.</li>
@@ -138,6 +142,10 @@
 <td>Dibuang daripada pangkalan data aktif apabila akaun penghantar dipadamkan. Akaun dipadamkan 90 hari selepas ujian permainan tamat, atau lebih awal jika anda memintanya</td>
 </tr>
 <tr>
+<td>Tempat dalam sembang persendirian, berkumpulan dan syarikat, serta rekod syarikat</td>
+<td>Sesuatu jemputan tidak lagi sah selepas 24 jam, tetapi rekodnya boleh disimpan sehingga akaun anda atau pangkalan data ujian permainan dipadamkan. Tempat anda dalam sesuatu sembang dibuang apabila anda keluar; mesej yang telah anda hantar kekal, seperti yang dinyatakan dalam baris mesej sembang. Rekod syarikat yang pernah anda sertai, namanya dan laporan tentang nama itu kekal sehingga pangkalan data ujian permainan dipadamkan, 90 hari selepas ujian permainan tamat. Apabila akaun anda dipadamkan, tempat anda dalam sembang dan jemputan anda dipadamkan, dan nama yang anda pilih dibuang daripada laporan. Syarikat yang masih mempunyai ahli mengekalkan namanya.</td>
+</tr>
+<tr>
 <td>Salinan mesej sembang yang dilaporkan</td>
 <td>Apabila akaun penghantar dipadamkan, teks yang disalin turut dipadamkan. Jika hanya akaun pelapor dipadamkan, teks itu kekal. Nombor laporan, ID mesej, ID pemain, sebab dan masa kekal sehingga pangkalan data ujian permainan dipadamkan, 90 hari selepas ujian permainan tamat. Sandaran pangkalan data masih boleh mengandungi salinan lama kedua-duanya sehingga sandaran itu dipadamkan, seperti yang dinyatakan dalam baris sandaran di atas.</td>
 </tr>
@@ -169,7 +177,7 @@
 <p><strong>Kesan pemadaman.</strong> Kami memadamkan jawapan pendaftaran, akaun, e-mel, nama paparan dan mesej sembang anda. Rekod tentang apa yang dilakukan dalam permainan kekal di bawah ID pemain rawak, tanpa e-mel atau nama anda, sehingga seluruh pangkalan data ujian permainan dipadamkan 90 hari selepas ujian permainan tamat. Sandaran diterangkan dalam bahagian 7.</p>
 <p>Jika anda tidak berpuas hati dengan cara kami mengendalikan data anda, sila beritahu kami terlebih dahulu. Anda juga boleh membuat aduan kepada <a href="https://www.pdp.gov.my/">Pesuruhjaya Perlindungan Data Peribadi Malaysia</a>.</p>
 <h2>11. Sembang, laporan dan penyederhanaan</h2>
-<p>Sembang ditapis, dan setiap mesej disimpan (lihat bahagian 3). Anda boleh melaporkan dan menyekat pemain lain. Jeremy Chin menyemak mesej yang dilaporkan dan memutuskan sama ada seseorang pemain disenyapkan atau dilarang. Kami menyimpan rekod sekatan, tindakan menyenyapkan pemain, larangan dan penyederhanaan untuk menguatkuasakan pilihan anda dan peraturan permainan.</p>
+<p>Semua sembang ditapis, termasuk sembang persendirian, berkumpulan dan syarikat, dan setiap mesej disimpan (lihat bahagian 3). Anda boleh melaporkan dan menyekat pemain lain. Jeremy Chin menyemak mesej yang dilaporkan dan memutuskan sama ada seseorang pemain disenyapkan atau dilarang. Kami menyimpan rekod sekatan, tindakan menyenyapkan pemain, larangan dan penyederhanaan untuk menguatkuasakan pilihan anda dan peraturan permainan.</p>
 <h2>12. Kanak-kanak</h2>
 <p>Wrenhold hanya untuk mereka yang berumur 18 tahun ke atas. Jika kami mendapati seseorang yang berumur di bawah 18 tahun telah menyertai, kami akan membuang akaun dan datanya.</p>
 <h2>13. Perubahan</h2>

@@ -59,7 +59,11 @@
 </tr>
 <tr>
 <td>Chat messages</td>
-<td>We filter village chat and the chat of private meeting rooms, and store every message sent in either, even if nobody reports it: the delivered text, your username and account ID, the message ID, room and time, so we can handle reports. Other players in the room see your messages live unless they have blocked you. Please keep personal details out of chat. When someone reports a message, we save a separate copy of the delivered text, the sender's and reporter's player IDs, the message and report numbers, the reason and the time. Section 7 says when each is deleted.</td>
+<td>We filter all chat: village chat, private meeting rooms, private chats between two players, group chats and company chats. We store every message sent in any of them, even if nobody reports it: the delivered text, your username and account ID, the message ID, room and time, so we can handle reports. The other players in a chat see your messages unless they have blocked you. Only players who have joined a private, group or company chat can read it, and they do not see what was said before they joined. “Private” does not mean hidden from us: Jeremy Chin can read stored messages, and does so only to handle a report, a safety concern or a legal duty. Please keep personal details out of chat. When someone reports a message, we save a separate copy of the delivered text, the sender's and reporter's player IDs, the message and report numbers, the reason and the time. Section 7 says when each is deleted.</td>
+</tr>
+<tr>
+<td>Private, group and company chats, and companies (named groups of friends)</td>
+<td>Who is in each chat and company, who asked whom, the answers and the times, by player ID; the company names players choose, and reports of those names. If you say no to a request, the player who asked is not told.</td>
 </tr>
 <tr>
 <td>Reports, mutes, bans and a log of what we did</td>
@@ -101,7 +105,7 @@
 <h2>6. Who sees your data</h2>
 <ul>
 <li>Jeremy Chin, who decides moderation actions, including bans. Admin actions (ban, mute, item rollback) are logged.</li>
-<li>Other players, who see your display name, look, chat messages and leaderboard scores.</li>
+<li>Other players, who see your display name, look, leaderboard scores and the messages in chats they share with you. The public company board shows a company’s name, its number of members and its progress, not who is in it.</li>
 <li>Hosting provider: DigitalOcean, Singapore.</li>
 <li>Email delivery: Amazon Web Services (Amazon SES) in Sydney, Australia, which receives your email address to send sign-up and account emails.</li>
 <li>Game download and backups: Cloudflare (R2 storage). It receives your IP address and the download request when you download or update the game, and it holds encrypted copies of our database backups. Cloudflare may store them outside Malaysia; we have not tied them to one country.</li>
@@ -138,6 +142,10 @@
 <td>Removed from the live database when the sender's account is deleted. Accounts are deleted 90 days after the playtest ends, or earlier if you ask</td>
 </tr>
 <tr>
+<td>Places in private, group and company chats, and company records</td>
+<td>A request stops working after 24 hours, but its record can stay until your account or the playtest database is deleted. Your place in a chat is removed when you leave it; the messages you sent stay, as the chat messages row says. Records of the companies you were in, their names and reports of those names stay until the playtest database is deleted, 90 days after the playtest ends. When your account is deleted, your places in chats and your requests are deleted, and names you chose are erased from reports. A company that still has members keeps its name.</td>
+</tr>
+<tr>
 <td>Copies of reported chat messages</td>
 <td>When the sender's account is deleted, the copied text is erased. Deleting only the reporter's account leaves it. Report numbers, message IDs, player IDs, reasons and times remain until the playtest database is deleted, 90 days after the playtest ends. Database backups can still hold older copies of both until they are deleted, as the backups row above says.</td>
 </tr>
@@ -169,7 +177,7 @@
 <p><strong>What deletion does.</strong> We delete your sign-up answers, account, email, display name and chat messages. Records of what was done in the game stay under a random player ID, without your email or name, until the whole playtest database is deleted 90 days after the playtest ends. Backups are covered in section 7.</p>
 <p>If you are unhappy with how we handle your data, please tell us first. You can also complain to the <a href="https://www.pdp.gov.my/">Personal Data Protection Commissioner of Malaysia</a>.</p>
 <h2>11. Chat, reporting and moderation</h2>
-<p>Chat is filtered, and every message is stored (see section 3). You can report and block other players. Jeremy Chin reviews reported messages and decides mutes and bans. We keep records of blocks, mutes, bans and moderation to enforce your choices and the rules.</p>
+<p>All chat is filtered, including private, group and company chats, and every message is stored (see section 3). You can report and block other players. Jeremy Chin reviews reported messages and decides mutes and bans. We keep records of blocks, mutes, bans and moderation to enforce your choices and the rules.</p>
 <h2>12. Children</h2>
 <p>Wrenhold is 18+ only. If we learn that someone under 18 joined, we will remove their account and data.</p>
 <h2>13. Changes</h2>
