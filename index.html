@@ -8,7 +8,14 @@
 <meta name="claude:search" content="Landing page for Wrenhold, an unreleased online sandbox game in a storybook anime-toon style. An illustrated valley with a timber-framed village, a river bridge and a lantern-lit frontier mine, a map of both zones, a first-session walkthrough, a crafting chain, a playtest countdown and FAQ.">
 <meta name="description" content="Wrenhold is an online sandbox game about gathering, crafting, trading and building a guild in a shared world. Closed playtest, 15 to 28 February 2027.">
 <meta property="og:title" content="Wrenhold">
-<meta property="og:description" content="A sandbox world of trade, craft and guilds. Closed playtest, February 2027.">
+<meta property="og:description" content="An online village where every sword is made by a player. Free closed playtest for Windows, 18+, February 2027.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wrenholdgame.com/">
+<meta property="og:image" content="https://wrenholdgame.com/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A castle floating on a chained island above a timber-framed village">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#24183f">
 <style>
 :root{--ink:#1d1430;--night:#1d1430;--deep:#2a1d4a;--gold:#ffcf66;--amber:#f5a742;--rose:#ff7f8e;--teal:#4fd1c0;--moss:#6fae5a;--paper:#fff7e8;--cream:#fdf0d6;--slate:#5b6f8c;--frost:#9fb6c2}
@@ -62,6 +69,14 @@ h1{margin:.7rem 0 0;font-size:clamp(3.4rem,11vw,7.4rem);line-height:.95;letter-s
 @keyframes fly{from{transform:translate(-120px,0)}to{transform:translate(1750px,-60px)}}
 .petal{position:absolute;top:-4vh;width:11px;height:14px;border-radius:70% 0 70% 0;background:#ffd6e2;opacity:.85;z-index:2;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(-30vw,105vh) rotate(720deg)}}
+
+/* game pictures */
+.shots{background:#1d1430;text-align:center;padding:5.5rem 0 4.2rem}
+.shots figure{margin:1.6rem 0 0}
+.shots img{width:100%;height:auto;border-radius:18px;border:3px solid #ffffff22}
+.shots .lead{margin:0 auto}
+.shots .btn{margin-top:1.8rem}
+.shots .terms{margin-top:1rem;opacity:.8;font-size:.95rem}
 
 /* facts strip */
 .strip{background:#150e26;border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12}
@@ -986,10 +1001,10 @@ footer a{margin:0 .7rem;color:var(--gold)}
  <div class="heroText">
   <span class="badge"><i></i>Closed playtest · 15 to 28 February 2027</span>
   <h1>Wrenhold</h1>
-  <p class="tag">Take on guild contracts. Gather, craft and trade with other players. Then decide if the far side of the river is worth the risk.</p>
+  <p class="tag">An online village where every sword is made by a player. Gather, craft and trade, then decide if the far side of the river is worth the risk.</p>
   <div class="btns">
    <a class="btn main" href="https://tally.so/r/PR60ad?source=website">Join the playtest</a>
-   <a class="btn alt" href="#world">Explore the world ↓</a>
+   <a class="btn alt" href="#castle">See the game ↓</a>
   </div>
  </div>
  <div class="seasons" role="group" aria-label="Choose a season for the 3D scene">
@@ -1000,6 +1015,17 @@ footer a{margin:0 .7rem;color:var(--gold)}
  </div>
  <span class="ph">Seasons are a concept preview, not in the playtest.</span>
 </header>
+
+<section class="shots" id="castle">
+ <div class="wrap">
+  <h2>A castle hangs over the village</h2>
+  <p class="lead">Pictures from the current test build.</p>
+  <figure><picture><source media="(max-width:640px)" srcset="img/castle-upright.jpg" width="864" height="1080"><img src="img/castle-wide.jpg" width="1590" height="894" alt="A castle on a floating island, held down by golden chains, above the village roofs at dusk"></picture></figure>
+  <figure><img src="img/town-wide.jpg" width="1600" height="900" loading="lazy" alt="The village street, market carts and timber-framed houses below the floating castle"></figure>
+  <p><a class="btn main" href="https://tally.so/r/PR60ad?source=website">Join the playtest</a></p>
+  <p class="terms">Free. Windows PC. 18 and over. Sign up by 7 February.</p>
+ </div>
+</section>
 
 <div class="strip">
  <div class="wrap">
@@ -1901,7 +1927,7 @@ footer a{margin:0 .7rem;color:var(--gold)}
   <p class="cap reveal" style="opacity:.7">Until the target start, 15 February 2027.</p>
   <div class="facts reveal"><span class="fact">18 and over</span><span class="fact">Windows PC</span><span class="fact">Free, no real money</span><span class="fact">15 to 28 February 2027</span><span class="fact">Sign-ups close 7 February</span></div>
   <div class="steps">
-   <div class="step reveal"><small>Now to 7 February</small><strong>Sign up</strong><br>Fill in the short form. It takes about two minutes.</div>
+   <div class="step reveal"><small>Now to 7 February</small><strong>Sign up</strong><br>Fill in the form. Have your PC's graphics card and processor names to hand.</div>
    <div class="step reveal"><small>From 1 February</small><strong>Get an invite</strong><br>We email invites. Sign-up does not guarantee a place.</div>
    <div class="step reveal"><small>Around 10 February</small><strong>Download</strong><br>Download links go out by email.</div>
    <div class="step reveal"><small>15 to 28 February</small><strong>Play and tell us</strong><br>Play a first 15-minute path, then a short survey. Testers get a cosmetic founder badge.</div>
