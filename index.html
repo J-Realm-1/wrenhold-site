@@ -1925,15 +1925,15 @@ footer a{margin:0 .7rem;color:var(--gold)}
    <div><b id="cd-d">–</b><span>days</span></div><div><b id="cd-h">–</b><span>hours</span></div><div><b id="cd-m">–</b><span>minutes</span></div>
   </div>
   <p class="cap reveal" style="opacity:.7">Until the target start, 15 February 2027.</p>
-  <div class="facts reveal"><span class="fact">18 and over</span><span class="fact">Windows PC</span><span class="fact">Free, no real money</span><span class="fact">15 to 28 February 2027</span><span class="fact">Sign-ups close 7 February</span></div>
+  <div class="facts reveal"><span class="fact">18 and over</span><span class="fact">Windows PC</span><span class="fact">Free, no real money</span><span class="fact">15 to 28 February 2027</span><span class="fact">Sign-ups close 7 February</span><span class="fact">Not yet open in the UK or EU</span></div>
   <div class="steps">
-   <div class="step reveal"><small>Now to 7 February</small><strong>Sign up</strong><br>Fill in the form. Have your PC's graphics card and processor names to hand.</div>
+   <div class="step reveal"><small>Now to 7 February</small><strong>Sign up</strong><br>Fill in the short form. It works on a phone too.</div>
    <div class="step reveal"><small>From 1 February</small><strong>Get an invite</strong><br>We email invites. Sign-up does not guarantee a place.</div>
    <div class="step reveal"><small>Around 10 February</small><strong>Download</strong><br>Download links go out by email.</div>
    <div class="step reveal"><small>15 to 28 February</small><strong>Play and tell us</strong><br>Play a first 15-minute path, then a short survey. Testers get a cosmetic founder badge.</div>
   </div>
   <p style="margin-top:2.4rem"><a class="btn main" href="https://tally.so/r/PR60ad?source=website">Sign up for the playtest</a></p>
-  <div class="note"><strong>Dates.</strong> These are our target dates and may move later if the build needs more time. We will tell everyone who signs up.<br><br>Please read the <a href="/privacy/">privacy notice</a> and <a href="/consent/">consent form</a> before you sign up. They are drafts, not yet reviewed by a lawyer.</div>
+  <div class="note"><strong>Dates.</strong> These are our target dates and may move later if the build needs more time. We will tell everyone who signs up.<br><br>Please read the <a href="/privacy/">privacy notice</a> and <a href="/consent/">consent form</a> before you sign up (also in <a href="/privasi/" lang="ms">Bahasa Melayu</a>).</div>
  </div>
 </section>
 
@@ -1957,11 +1957,13 @@ footer a{margin:0 .7rem;color:var(--gold)}
   <span class="eyebrow">Questions</span>
   <h2>Before you sign up</h2>
   <details><summary>What kind of game is Wrenhold?</summary><p>An online sandbox game in a stylised, anime-toon look. You gather, craft, farm and trade in a world shared with other players, take guild contracts, and choose when to risk the frontier, where players can fight.</p></details>
+  <details><summary>Who is making it?</summary><p>Wrenhold is made by Jeremy Chin, an individual in Malaysia. There is no company yet. Questions: <a href="mailto:jeremy.wtoday@gmail.com">jeremy.wtoday@gmail.com</a>.</p></details>
   <details><summary>Does the playtest cost anything?</summary><p>No. The playtest is free and there is nothing to buy with real money.</p></details>
   <details><summary>What do I need to play?</summary><p>A Windows PC and an internet connection. You must be 18 or over. We are still measuring the build, so minimum specs are not final yet.</p></details>
   <details><summary>Will my progress carry over?</summary><p>Don't count on it. This is an early build and we may wipe characters and items during or after the test. Testers do get a cosmetic founder badge.</p></details>
   <details><summary>Is sign-up a guaranteed place?</summary><p>No. The first test is small. We send invites from 1 February and tell everyone who signed up either way if the dates move.</p></details>
-  <details><summary>What happens to my data?</summary><p>Read the <a href="/privacy/">privacy notice</a> and the <a href="/consent/">consent form</a>. Both are drafts that have not yet been reviewed by a lawyer.</p></details>
+  <details><summary>What happens to my data?</summary><p>Read the <a href="/privacy/">privacy notice</a> and the <a href="/consent/">consent form</a>. Both are also in Malay: <a href="/privasi/" lang="ms">notis privasi</a> and <a href="/persetujuan/" lang="ms">borang persetujuan</a>.</p></details>
+  <details><summary>Can I join from anywhere?</summary><p>Not yet. This first test is not open to people who live in, or would play from, the United Kingdom, the European Union, Iceland, Liechtenstein or Norway. We hope to open later tests there.</p></details>
  </div>
 </section>
 
@@ -1976,7 +1978,7 @@ footer a{margin:0 .7rem;color:var(--gold)}
 
 <footer>
  Wrenhold is in early development. Follow along: <strong>@wrenholdgame</strong> on YouTube and X.<br>
- <a href="/privacy/">Privacy notice</a><a href="/consent/">Consent form</a>
+ <a href="/privacy/">Privacy notice</a><a href="/privasi/" lang="ms">Notis privasi</a><a href="/consent/">Consent form</a>
  <br><small style="opacity:.7">3D village models: Fantasy Town Kit by <a href="https://kenney.nl" rel="noopener">Kenney</a> (CC0, public domain).</small>
 </footer>
 
@@ -1992,7 +1994,7 @@ footer a{margin:0 .7rem;color:var(--gold)}
  document.querySelectorAll('a[href]').forEach(function(link){
   var url=new URL(link.href);
   var form=url.origin==='https://tally.so' && url.pathname==='/r/PR60ad';
-  var inner=url.origin===location.origin && (url.pathname==='/privacy/' || url.pathname==='/consent/');
+  var inner=url.origin===location.origin && ['/privacy/','/consent/','/privasi/','/persetujuan/'].includes(url.pathname);
   if(!form && !inner)return;
   url.searchParams.set('source',source);
   link.href=url.href;
